@@ -18,6 +18,7 @@ anjuran tutorial: data bersama tim ditulis sebagai XML di dalam modul, bukan dum
 | `data/pos_config.xml` | POS Kebon Bibit dan Tamansari (mode restoran, login karyawan), denah meja, kewenangan Dimas (manager) dan Rina (dasar) |
 | `data/tujuan_produksi.xml` | Bar dan Dapur per cabang untuk modul Tiket Produksi |
 | `data/stock.xml` | Stok awal bahan per cabang |
+| `data/penyesuaian.xml` | Menyamakan mata uang pemasok dan daftar harga ke Rupiah, serta mengaktifkan Units of Measure |
 
 Modul ini bergantung pada `l10n_id` sehingga bagan akun Indonesia dipakai dan mata uang perusahaan menjadi Rupiah.
 

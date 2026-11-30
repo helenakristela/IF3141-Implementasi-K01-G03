@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pemasok dan daftar harga dibuat sebelum bagan akun Indonesia dimuat, sehingga
+         sempat tercatat dalam USD. Fungsi ini menyamakannya ke Rupiah setiap kali modul
+         dipasang atau di-upgrade. Aman dijalankan berulang. -->
+    <function model="product.supplierinfo" name="write">
+        <value eval="[ref('seller_bahan_kopi_arabika'), ref('seller_bahan_susu_segar'), ref('seller_bahan_bubuk_cokelat'), ref('seller_bahan_mentega'), ref('seller_bahan_roti_tawar')]"/>
+        <value eval="{'currency_id': ref('base.IDR')}"/>
+    </function>
+    <function model="product.pricelist" name="write">
+        <function model="product.pricelist" name="search"
+                  eval="[[('currency_id', '=', ref('base.USD')), ('company_id', 'in', [ref('base.main_company'), False])]]"/>
+        <value eval="{'currency_id': ref('base.IDR'), 'name': 'Default'}"/>
+    </function>
+
+    <!-- Mengaktifkan pengaturan Units of Measure agar kolom satuan (g, ml) tampil di form produk. -->
+    <function model="res.groups" name="write">
+        <value eval="[ref('base.group_user')]"/>
+        <value eval="{'implied_ids': [(4, ref('uom.group_uom'))]}"/>
+    </function>
+</odoo>

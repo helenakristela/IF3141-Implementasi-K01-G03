@@ -27,6 +27,7 @@ class TestDataInduk(TransactionCase):
             seller.partner_id, self.env.ref("imah_babaturan_data.partner_susu_lembang")
         )
         self.assertEqual((seller.min_qty, seller.price, seller.delay), (1, 20, 1))
+        self.assertEqual(seller.currency_id, self.env.ref("base.IDR"))
         self.assertIn(
             self.env.ref("imah_babaturan_data.partner_pak_asep"),
             seller.partner_id.child_ids,
