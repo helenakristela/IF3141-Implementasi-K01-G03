@@ -54,6 +54,7 @@ class ImahTiketProduksi(models.Model):
         readonly=True,
         tracking=True,
         index=True,
+        group_expand="_group_expand_state",
     )
     waktu_masuk = fields.Datetime(default=fields.Datetime.now, readonly=True)
     waktu_mulai = fields.Datetime(string="Mulai Diproses", readonly=True)
@@ -77,6 +78,11 @@ class ImahTiketProduksi(models.Model):
             "Satu pesanan hanya memiliki satu tiket untuk setiap tujuan produksi.",
         )
     ]
+
+    @api.model
+    def _group_expand_state(self, states, domain, order):
+        # Kolom Belum Diproses, Sedang Diproses, dan Selesai selalu tampil di kanban.
+        return [key for key, _label in STATUS]
 
     @api.depends("waktu_masuk", "waktu_selesai")
     def _compute_durasi(self):
