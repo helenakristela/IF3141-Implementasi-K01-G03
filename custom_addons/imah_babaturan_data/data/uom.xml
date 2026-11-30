@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Odoo 17 belum menyediakan mililiter, padahal Susu Segar dan Gula Aren dicatat dalam ml. -->
+    <record id="uom_ml" model="uom.uom">
+        <field name="name">ml</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor">1000</field>
+        <field name="rounding">0.01</field>
+    </record>
+</odoo>

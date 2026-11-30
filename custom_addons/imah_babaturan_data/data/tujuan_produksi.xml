@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Kategori Kopi dan Non-Kopi dikerjakan di bar, Makanan di dapur. -->
+    <record id="tujuan_bar_kebon_bibit" model="imah.tujuan.produksi">
+        <field name="name">Bar Kebon Bibit</field>
+        <field name="jenis">bar</field>
+        <field name="pos_config_id" ref="pos_config_kebon_bibit"/>
+        <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_kopi'), ref('pos_categ_non_kopi')])]"/>
+        <field name="user_ids" eval="[(6, 0, [ref('user_dedi')])]"/>
+    </record>
+    <record id="tujuan_dapur_kebon_bibit" model="imah.tujuan.produksi">
+        <field name="name">Dapur Kebon Bibit</field>
+        <field name="jenis">dapur</field>
+        <field name="pos_config_id" ref="pos_config_kebon_bibit"/>
+        <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_makanan')])]"/>
+        <field name="user_ids" eval="[(6, 0, [ref('user_dedi')])]"/>
+    </record>
+    <record id="tujuan_bar_tamansari" model="imah.tujuan.produksi">
+        <field name="name">Bar Tamansari</field>
+        <field name="jenis">bar</field>
+        <field name="pos_config_id" ref="pos_config_tamansari"/>
+        <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_kopi'), ref('pos_categ_non_kopi')])]"/>
+        <field name="user_ids" eval="[(6, 0, [ref('user_dedi')])]"/>
+    </record>
+    <record id="tujuan_dapur_tamansari" model="imah.tujuan.produksi">
+        <field name="name">Dapur Tamansari</field>
+        <field name="jenis">dapur</field>
+        <field name="pos_config_id" ref="pos_config_tamansari"/>
+        <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_makanan')])]"/>
+        <field name="user_ids" eval="[(6, 0, [ref('user_dedi')])]"/>
+    </record>
+</odoo>

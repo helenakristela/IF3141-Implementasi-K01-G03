@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="pos_categ_kopi" model="pos.category">
+        <field name="name">Kopi</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="pos_categ_non_kopi" model="pos.category">
+        <field name="name">Non-Kopi</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="pos_categ_makanan" model="pos.category">
+        <field name="name">Makanan</field>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="product_categ_bahan_baku" model="product.category">
+        <field name="name">Bahan Baku</field>
+        <field name="parent_id" ref="product.product_category_all"/>
+    </record>
+    <record id="product_categ_menu" model="product.category">
+        <field name="name">Menu</field>
+        <field name="parent_id" ref="product.product_category_all"/>
+    </record>
+</odoo>

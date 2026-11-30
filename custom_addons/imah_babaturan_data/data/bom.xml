@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Resep (BoM). Tipe Kit (phantom) mengurangi bahan saat menu terjual,
+         tipe normal dipakai untuk produksi porsi siap jual. -->
+    <record id="bom_kopi_susu_babaturan" model="mrp.bom">
+        <field name="product_tmpl_id" ref="menu_kopi_susu_babaturan_product_template"/>
+        <field name="product_qty">1</field>
+        <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        <field name="type">phantom</field>
+        <field name="bom_line_ids" eval="[
+            (0, 0, {'product_id': ref('bahan_kopi_arabika'), 'product_qty': 18, 'product_uom_id': ref('uom.product_uom_gram')}),
+            (0, 0, {'product_id': ref('bahan_susu_segar'), 'product_qty': 150, 'product_uom_id': ref('uom_ml')}),
+            (0, 0, {'product_id': ref('bahan_gula_aren'), 'product_qty': 20, 'product_uom_id': ref('uom_ml')}),
+        ]"/>
+    </record>
+    <record id="bom_americano" model="mrp.bom">
+        <field name="product_tmpl_id" ref="menu_americano_product_template"/>
+        <field name="product_qty">1</field>
+        <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        <field name="type">phantom</field>
+        <field name="bom_line_ids" eval="[
+            (0, 0, {'product_id': ref('bahan_kopi_arabika'), 'product_qty': 18, 'product_uom_id': ref('uom.product_uom_gram')}),
+        ]"/>
+    </record>
+    <record id="bom_cokelat_panas" model="mrp.bom">
+        <field name="product_tmpl_id" ref="menu_cokelat_panas_product_template"/>
+        <field name="product_qty">1</field>
+        <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        <field name="type">phantom</field>
+        <field name="bom_line_ids" eval="[
+            (0, 0, {'product_id': ref('bahan_bubuk_cokelat'), 'product_qty': 25, 'product_uom_id': ref('uom.product_uom_gram')}),
+            (0, 0, {'product_id': ref('bahan_susu_segar'), 'product_qty': 200, 'product_uom_id': ref('uom_ml')}),
+        ]"/>
+    </record>
+    <record id="bom_roti_bakar_mentega" model="mrp.bom">
+        <field name="product_tmpl_id" ref="menu_roti_bakar_mentega_product_template"/>
+        <field name="product_qty">1</field>
+        <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        <field name="type">phantom</field>
+        <field name="bom_line_ids" eval="[
+            (0, 0, {'product_id': ref('bahan_roti_tawar'), 'product_qty': 2, 'product_uom_id': ref('uom.product_uom_unit')}),
+            (0, 0, {'product_id': ref('bahan_mentega'), 'product_qty': 15, 'product_uom_id': ref('uom.product_uom_gram')}),
+        ]"/>
+    </record>
+    <record id="bom_pisang_goreng_cokelat" model="mrp.bom">
+        <field name="product_tmpl_id" ref="menu_pisang_goreng_cokelat_product_template"/>
+        <field name="product_qty">1</field>
+        <field name="product_uom_id" ref="uom.product_uom_unit"/>
+        <field name="type">normal</field>
+        <field name="bom_line_ids" eval="[
+            (0, 0, {'product_id': ref('bahan_pisang'), 'product_qty': 1, 'product_uom_id': ref('uom.product_uom_unit')}),
+            (0, 0, {'product_id': ref('bahan_tepung_terigu'), 'product_qty': 100, 'product_uom_id': ref('uom.product_uom_gram')}),
+            (0, 0, {'product_id': ref('bahan_bubuk_cokelat'), 'product_qty': 30, 'product_uom_id': ref('uom.product_uom_gram')}),
+        ]"/>
+    </record>
+</odoo>

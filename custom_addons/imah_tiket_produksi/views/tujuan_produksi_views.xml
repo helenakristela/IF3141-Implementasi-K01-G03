@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="imah_tujuan_produksi_view_tree" model="ir.ui.view">
+        <field name="name">imah.tujuan.produksi.tree</field>
+        <field name="model">imah.tujuan.produksi</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="jenis" widget="badge"/>
+                <field name="pos_config_id"/>
+                <field name="pos_categ_ids" widget="many2many_tags"/>
+                <field name="user_ids" widget="many2many_avatar_user"/>
+                <field name="tiket_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="imah_tujuan_produksi_view_form" model="ir.ui.view">
+        <field name="name">imah.tujuan.produksi.form</field>
+        <field name="model">imah.tujuan.produksi</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_lihat_tiket" type="object" class="oe_stat_button" icon="fa-ticket">
+                            <field name="tiket_count" widget="statinfo" string="Tiket Aktif"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="mis. Bar Kebon Bibit"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="jenis" widget="radio" options="{'horizontal': true}"/>
+                            <field name="pos_config_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="pos_categ_ids" widget="many2many_tags"/>
+                            <field name="user_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="imah_tujuan_produksi_action" model="ir.actions.act_window">
+        <field name="name">Tujuan Produksi</field>
+        <field name="res_model">imah.tujuan.produksi</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Buat tujuan produksi pertama</p>
+            <p>Tentukan Dapur atau Bar untuk setiap cabang, lalu pilih kategori menu yang dikerjakan di sana.</p>
+        </field>
+    </record>
+</odoo>

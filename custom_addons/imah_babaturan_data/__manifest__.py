@@ -1,0 +1,36 @@
+{
+    "name": "Imah Babaturan - Data Induk",
+    "summary": "Konfigurasi dan data induk Imah Babaturan: cabang, kategori, menu, bahan, pemasok, resep, akun peran",
+    "version": "17.0.1.0.0",
+    "license": "LGPL-3",
+    "author": "IF3141",
+    "category": "Hidden",
+    "depends": [
+        "point_of_sale",
+        "pos_restaurant",
+        "pos_hr",
+        "stock",
+        "purchase",
+        "mrp",
+        "pos_mrp",
+        "hr",
+        # Bagan akun Indonesia: mata uang perusahaan menjadi Rupiah dan pajak PPN tersedia.
+        "l10n_id",
+        "imah_tiket_produksi",
+    ],
+    # Urutan penting: satuan dan kategori dulu, lalu cabang, pemasok, produk, resep,
+    # akun pengguna, konfigurasi POS, tujuan produksi, dan terakhir stok awal.
+    "data": [
+        "data/company.xml",
+        "data/uom.xml",
+        "data/pos_category.xml",
+        "data/warehouse.xml",
+        "data/partner.xml",
+        "data/product.xml",
+        "data/bom.xml",
+        "data/users.xml",
+        "data/pos_config.xml",
+        "data/tujuan_produksi.xml",
+        "data/stock.xml",
+    ],
+}

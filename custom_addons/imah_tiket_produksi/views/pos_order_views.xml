@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_order_form_inherit_tiket" model="ir.ui.view">
+        <field name="name">pos.order.form.inherit.imah.tiket</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_lihat_tiket_produksi" type="object" class="oe_stat_button"
+                        icon="fa-ticket" invisible="tiket_produksi_count == 0"
+                        groups="imah_tiket_produksi.group_produksi_user">
+                    <field name="tiket_produksi_count" widget="statinfo" string="Tiket Produksi"/>
+                </button>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_buat_tiket_produksi" type="object" string="Buat Tiket Produksi"
+                        invisible="tiket_produksi_count != 0 or state not in ('paid', 'done', 'invoiced')"
+                        groups="imah_tiket_produksi.group_produksi_manager"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

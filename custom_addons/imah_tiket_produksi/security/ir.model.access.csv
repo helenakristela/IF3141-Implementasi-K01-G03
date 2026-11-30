@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tujuan_user,imah.tujuan.produksi user,model_imah_tujuan_produksi,group_produksi_user,1,0,0,0
+access_tujuan_manager,imah.tujuan.produksi manager,model_imah_tujuan_produksi,group_produksi_manager,1,1,1,1
+access_tujuan_pos_user,imah.tujuan.produksi pos user,model_imah_tujuan_produksi,point_of_sale.group_pos_user,1,0,0,0
+access_tiket_user,imah.tiket.produksi user,model_imah_tiket_produksi,group_produksi_user,1,1,0,0
+access_tiket_manager,imah.tiket.produksi manager,model_imah_tiket_produksi,group_produksi_manager,1,1,1,1
+access_tiket_line_user,imah.tiket.produksi.line user,model_imah_tiket_produksi_line,group_produksi_user,1,0,0,0
+access_tiket_line_manager,imah.tiket.produksi.line manager,model_imah_tiket_produksi_line,group_produksi_manager,1,1,1,1
+access_riwayat_user,imah.tiket.produksi.riwayat user,model_imah_tiket_produksi_riwayat,group_produksi_user,1,0,0,0
+access_riwayat_manager,imah.tiket.produksi.riwayat manager,model_imah_tiket_produksi_riwayat,group_produksi_manager,1,0,0,0

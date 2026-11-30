@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="pos_config_kebon_bibit" model="pos.config">
+        <field name="name">Kebon Bibit</field>
+        <field name="module_pos_restaurant" eval="True"/>
+        <field name="module_pos_hr" eval="True"/>
+        <field name="picking_type_id" model="stock.warehouse" eval="obj().browse(ref('stock.warehouse0')).pos_type_id.id"/>
+        <field name="limit_categories" eval="True"/>
+        <field name="iface_available_categ_ids" eval="[(6, 0, [ref('pos_categ_kopi'), ref('pos_categ_non_kopi'), ref('pos_categ_makanan')])]"/>
+        <!-- Dimas berkewenangan manager di kasir, Rina berkewenangan dasar. -->
+        <field name="advanced_employee_ids" eval="[(6, 0, [ref('employee_dimas')])]"/>
+        <field name="basic_employee_ids" eval="[(6, 0, [ref('employee_rina')])]"/>
+    </record>
+    <record id="pos_config_tamansari" model="pos.config">
+        <field name="name">Tamansari</field>
+        <field name="module_pos_restaurant" eval="True"/>
+        <field name="module_pos_hr" eval="True"/>
+        <field name="picking_type_id" model="stock.warehouse" eval="obj().browse(ref('warehouse_tamansari')).pos_type_id.id"/>
+        <field name="limit_categories" eval="True"/>
+        <field name="iface_available_categ_ids" eval="[(6, 0, [ref('pos_categ_kopi'), ref('pos_categ_non_kopi'), ref('pos_categ_makanan')])]"/>
+    </record>
+
+    <record id="floor_kebon_bibit" model="restaurant.floor">
+        <field name="name">Kebon Bibit - Lantai 1</field>
+        <field name="pos_config_ids" eval="[(6, 0, [ref('pos_config_kebon_bibit')])]"/>
+    </record>
+    <record id="floor_tamansari" model="restaurant.floor">
+        <field name="name">Tamansari - Lantai 1</field>
+        <field name="pos_config_ids" eval="[(6, 0, [ref('pos_config_tamansari')])]"/>
+    </record>
+    <record id="table_kb_1" model="restaurant.table">
+        <field name="name">1</field>
+        <field name="floor_id" ref="floor_kebon_bibit"/>
+        <field name="seats">4</field>
+        <field name="position_h">60</field>
+        <field name="position_v">60</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+    <record id="table_kb_2" model="restaurant.table">
+        <field name="name">2</field>
+        <field name="floor_id" ref="floor_kebon_bibit"/>
+        <field name="seats">4</field>
+        <field name="position_h">200</field>
+        <field name="position_v">60</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+    <record id="table_kb_3" model="restaurant.table">
+        <field name="name">3</field>
+        <field name="floor_id" ref="floor_kebon_bibit"/>
+        <field name="seats">4</field>
+        <field name="position_h">340</field>
+        <field name="position_v">60</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+    <record id="table_kb_4" model="restaurant.table">
+        <field name="name">4</field>
+        <field name="floor_id" ref="floor_kebon_bibit"/>
+        <field name="seats">4</field>
+        <field name="position_h">480</field>
+        <field name="position_v">60</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+    <record id="table_kb_5" model="restaurant.table">
+        <field name="name">5</field>
+        <field name="floor_id" ref="floor_kebon_bibit"/>
+        <field name="seats">4</field>
+        <field name="position_h">60</field>
+        <field name="position_v">190</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+    <record id="table_kb_6" model="restaurant.table">
+        <field name="name">6</field>
+        <field name="floor_id" ref="floor_kebon_bibit"/>
+        <field name="seats">4</field>
+        <field name="position_h">200</field>
+        <field name="position_v">190</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+    <record id="table_kb_7" model="restaurant.table">
+        <field name="name">7</field>
+        <field name="floor_id" ref="floor_kebon_bibit"/>
+        <field name="seats">4</field>
+        <field name="position_h">340</field>
+        <field name="position_v">190</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+    <record id="table_kb_8" model="restaurant.table">
+        <field name="name">8</field>
+        <field name="floor_id" ref="floor_kebon_bibit"/>
+        <field name="seats">4</field>
+        <field name="position_h">480</field>
+        <field name="position_v">190</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+    <record id="table_kb_9" model="restaurant.table">
+        <field name="name">9</field>
+        <field name="floor_id" ref="floor_kebon_bibit"/>
+        <field name="seats">6</field>
+        <field name="position_h">60</field>
+        <field name="position_v">320</field>
+        <field name="width">100</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+    <record id="table_kb_10" model="restaurant.table">
+        <field name="name">10</field>
+        <field name="floor_id" ref="floor_kebon_bibit"/>
+        <field name="seats">6</field>
+        <field name="position_h">200</field>
+        <field name="position_v">320</field>
+        <field name="width">100</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+    <record id="table_kb_11" model="restaurant.table">
+        <field name="name">11</field>
+        <field name="floor_id" ref="floor_kebon_bibit"/>
+        <field name="seats">2</field>
+        <field name="position_h">340</field>
+        <field name="position_v">320</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">round</field>
+    </record>
+    <record id="table_kb_12" model="restaurant.table">
+        <field name="name">12</field>
+        <field name="floor_id" ref="floor_kebon_bibit"/>
+        <field name="seats">2</field>
+        <field name="position_h">480</field>
+        <field name="position_v">320</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">round</field>
+    </record>
+    <record id="table_ts_101" model="restaurant.table">
+        <field name="name">101</field>
+        <field name="floor_id" ref="floor_tamansari"/>
+        <field name="seats">2</field>
+        <field name="position_h">60</field>
+        <field name="position_v">60</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">round</field>
+    </record>
+    <record id="table_ts_102" model="restaurant.table">
+        <field name="name">102</field>
+        <field name="floor_id" ref="floor_tamansari"/>
+        <field name="seats">2</field>
+        <field name="position_h">200</field>
+        <field name="position_v">60</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">round</field>
+    </record>
+    <record id="table_ts_103" model="restaurant.table">
+        <field name="name">103</field>
+        <field name="floor_id" ref="floor_tamansari"/>
+        <field name="seats">2</field>
+        <field name="position_h">340</field>
+        <field name="position_v">60</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">round</field>
+    </record>
+    <record id="table_ts_104" model="restaurant.table">
+        <field name="name">104</field>
+        <field name="floor_id" ref="floor_tamansari"/>
+        <field name="seats">2</field>
+        <field name="position_h">480</field>
+        <field name="position_v">60</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">round</field>
+    </record>
+    <record id="table_ts_105" model="restaurant.table">
+        <field name="name">105</field>
+        <field name="floor_id" ref="floor_tamansari"/>
+        <field name="seats">2</field>
+        <field name="position_h">60</field>
+        <field name="position_v">190</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">round</field>
+    </record>
+    <record id="table_ts_106" model="restaurant.table">
+        <field name="name">106</field>
+        <field name="floor_id" ref="floor_tamansari"/>
+        <field name="seats">2</field>
+        <field name="position_h">200</field>
+        <field name="position_v">190</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">round</field>
+    </record>
+    <record id="table_ts_107" model="restaurant.table">
+        <field name="name">107</field>
+        <field name="floor_id" ref="floor_tamansari"/>
+        <field name="seats">2</field>
+        <field name="position_h">340</field>
+        <field name="position_v">190</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">round</field>
+    </record>
+    <record id="table_ts_108" model="restaurant.table">
+        <field name="name">108</field>
+        <field name="floor_id" ref="floor_tamansari"/>
+        <field name="seats">2</field>
+        <field name="position_h">480</field>
+        <field name="position_v">190</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">round</field>
+    </record>
+    <record id="table_ts_109" model="restaurant.table">
+        <field name="name">109</field>
+        <field name="floor_id" ref="floor_tamansari"/>
+        <field name="seats">4</field>
+        <field name="position_h">60</field>
+        <field name="position_v">320</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+    <record id="table_ts_110" model="restaurant.table">
+        <field name="name">110</field>
+        <field name="floor_id" ref="floor_tamansari"/>
+        <field name="seats">4</field>
+        <field name="position_h">200</field>
+        <field name="position_v">320</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+    <record id="table_ts_111" model="restaurant.table">
+        <field name="name">111</field>
+        <field name="floor_id" ref="floor_tamansari"/>
+        <field name="seats">4</field>
+        <field name="position_h">340</field>
+        <field name="position_v">320</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+    <record id="table_ts_112" model="restaurant.table">
+        <field name="name">112</field>
+        <field name="floor_id" ref="floor_tamansari"/>
+        <field name="seats">4</field>
+        <field name="position_h">480</field>
+        <field name="position_v">320</field>
+        <field name="width">80</field>
+        <field name="height">80</field>
+        <field name="shape">square</field>
+    </record>
+
+    <!-- Jika bagan akun sudah terpasang sebelum modul ini, siapkan kas per cabang sekarang.
+         Jika belum, langkah yang sama dijalankan otomatis setelah bagan akun dimuat. -->
+    <function model="pos.config" name="_imah_siapkan_kasir"/>
+</odoo>

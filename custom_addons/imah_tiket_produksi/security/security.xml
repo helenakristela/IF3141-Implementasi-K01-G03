@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_tiket_produksi" model="ir.module.category">
+        <field name="name">Tiket Produksi</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <!-- Bagian Produksi: melihat dan memperbarui tiket pada tujuan yang ditugaskan. -->
+    <record id="group_produksi_user" model="res.groups">
+        <field name="name">Bagian Produksi</field>
+        <field name="category_id" ref="module_category_tiket_produksi"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Manager: mengatur tujuan produksi dan melihat semua tiket. -->
+    <record id="group_produksi_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="module_category_tiket_produksi"/>
+        <field name="implied_ids" eval="[(4, ref('group_produksi_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="rule_tiket_petugas" model="ir.rule">
+        <field name="name">Tiket Produksi: petugas melihat tiket tujuannya</field>
+        <field name="model_id" ref="model_imah_tiket_produksi"/>
+        <field name="domain_force">[('tujuan_id.user_ids', 'in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_produksi_user'))]"/>
+    </record>
+
+    <record id="rule_tiket_manager" model="ir.rule">
+        <field name="name">Tiket Produksi: manager melihat semua</field>
+        <field name="model_id" ref="model_imah_tiket_produksi"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_produksi_manager'))]"/>
+    </record>
+</odoo>

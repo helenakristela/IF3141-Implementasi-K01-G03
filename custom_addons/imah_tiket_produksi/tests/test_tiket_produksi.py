@@ -1,0 +1,159 @@
+from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tests import tagged
+from odoo.tests.common import TransactionCase
+
+
+@tagged("post_install", "-at_install")
+class TestTiketProduksi(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        grp_user = cls.env.ref("imah_tiket_produksi.group_produksi_user")
+        cls.petugas_bar = cls.env["res.users"].create(
+            {
+                "name": "Petugas Bar",
+                "login": "petugas_bar",
+                "groups_id": [(6, 0, [grp_user.id])],
+            }
+        )
+        cls.petugas_dapur = cls.env["res.users"].create(
+            {
+                "name": "Petugas Dapur",
+                "login": "petugas_dapur",
+                "groups_id": [(6, 0, [grp_user.id])],
+            }
+        )
+        cls.config = cls.env["pos.config"].create({"name": "POS Uji Tiket"})
+        cls.kat_kopi = cls.env["pos.category"].create({"name": "Kopi Uji"})
+        cls.kat_makanan = cls.env["pos.category"].create({"name": "Makanan Uji"})
+        cls.bar = cls.env["imah.tujuan.produksi"].create(
+            {
+                "name": "Bar Uji",
+                "jenis": "bar",
+                "pos_config_id": cls.config.id,
+                "pos_categ_ids": [(6, 0, cls.kat_kopi.ids)],
+                "user_ids": [(6, 0, cls.petugas_bar.ids)],
+            }
+        )
+        cls.dapur = cls.env["imah.tujuan.produksi"].create(
+            {
+                "name": "Dapur Uji",
+                "jenis": "dapur",
+                "pos_config_id": cls.config.id,
+                "pos_categ_ids": [(6, 0, cls.kat_makanan.ids)],
+                "user_ids": [(6, 0, cls.petugas_dapur.ids)],
+            }
+        )
+        cls.kopi = cls.env["product.product"].create(
+            {
+                "name": "Kopi Uji",
+                "list_price": 22000,
+                "available_in_pos": True,
+                "pos_categ_ids": [(6, 0, cls.kat_kopi.ids)],
+            }
+        )
+        cls.pisang = cls.env["product.product"].create(
+            {
+                "name": "Pisang Uji",
+                "list_price": 15000,
+                "available_in_pos": True,
+                "pos_categ_ids": [(6, 0, cls.kat_makanan.ids)],
+            }
+        )
+        cls.config.open_ui()
+        cls.session = cls.config.current_session_id
+        cls.order = cls.env["pos.order"].create(
+            {
+                "session_id": cls.session.id,
+                "amount_tax": 0,
+                "amount_total": 37000,
+                "amount_paid": 0,
+                "amount_return": 0,
+                "lines": [
+                    (
+                        0,
+                        0,
+                        {
+                            "product_id": cls.kopi.id,
+                            "qty": 1,
+                            "price_unit": 22000,
+                            "price_subtotal": 22000,
+                            "price_subtotal_incl": 22000,
+                        },
+                    ),
+                    (
+                        0,
+                        0,
+                        {
+                            "product_id": cls.pisang.id,
+                            "qty": 2,
+                            "price_unit": 7500,
+                            "price_subtotal": 15000,
+                            "price_subtotal_incl": 15000,
+                        },
+                    ),
+                ],
+            }
+        )
+
+    def _bayar(self, order):
+        order.add_payment(
+            {
+                "pos_order_id": order.id,
+                "amount": order.amount_total,
+                "payment_method_id": self.config.payment_method_ids[0].id,
+            }
+        )
+        order.action_pos_order_paid()
+
+    def test_tiket_dipecah_per_tujuan(self):
+        self._bayar(self.order)
+        tikets = self.order.tiket_produksi_ids
+        self.assertEqual(len(tikets), 2)
+        bar = tikets.filtered(lambda t: t.tujuan_id == self.bar)
+        dapur = tikets.filtered(lambda t: t.tujuan_id == self.dapur)
+        self.assertEqual(bar.line_ids.product_id, self.kopi)
+        self.assertEqual(dapur.line_ids.product_id, self.pisang)
+        self.assertEqual(dapur.line_ids.qty, 2)
+        self.assertTrue(all(t.state == "baru" for t in tikets))
+
+    def test_tiket_tidak_dobel(self):
+        self._bayar(self.order)
+        self.order._buat_tiket_produksi()
+        self.assertEqual(len(self.order.tiket_produksi_ids), 2)
+
+    def test_urutan_status_dan_riwayat(self):
+        self._bayar(self.order)
+        tiket = self.order.tiket_produksi_ids.filtered(
+            lambda t: t.tujuan_id == self.bar
+        )
+        with self.assertRaises(UserError):
+            tiket.action_selesai()  # baru tidak boleh langsung selesai
+        tiket.with_user(self.petugas_bar).action_mulai()
+        self.assertEqual(tiket.state, "diproses")
+        self.assertTrue(tiket.waktu_mulai)
+        tiket.with_user(self.petugas_bar).action_selesai()
+        self.assertEqual(tiket.state, "selesai")
+        with self.assertRaises(UserError):
+            tiket.action_mulai()  # tiket selesai tidak dapat diproses ulang
+        riwayat = tiket.riwayat_ids.sorted("id")
+        self.assertEqual(riwayat.mapped("status_baru"), ["baru", "diproses", "selesai"])
+        self.assertEqual(riwayat[-1].user_id, self.petugas_bar)
+
+    def test_petugas_hanya_melihat_tiket_tujuannya(self):
+        self._bayar(self.order)
+        tiket_bar = self.order.tiket_produksi_ids.filtered(
+            lambda t: t.tujuan_id == self.bar
+        )
+        terlihat = (
+            self.env["imah.tiket.produksi"]
+            .with_user(self.petugas_dapur)
+            .search([("pos_order_id", "=", self.order.id)])
+        )
+        self.assertEqual(terlihat.tujuan_id, self.dapur)
+        with self.assertRaises(AccessError):
+            tiket_bar.with_user(self.petugas_dapur).read(["name"])
+
+    def test_kategori_tidak_boleh_ganda_per_cabang(self):
+        with self.assertRaises(ValidationError):
+            self.dapur.pos_categ_ids = [(4, self.kat_kopi.id)]

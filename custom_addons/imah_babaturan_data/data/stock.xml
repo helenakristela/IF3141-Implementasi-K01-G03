@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Stok awal per cabang, dicatat sebagai penyesuaian persediaan lalu diterapkan. -->
+    <record id="quant_kb_bahan_kopi_arabika" model="stock.quant" context="{'inventory_mode': True}">
+        <field name="product_id" ref="bahan_kopi_arabika"/>
+        <field name="location_id" eval="ref('stock.stock_location_stock')"/>
+        <field name="inventory_quantity">1694</field>
+    </record>
+    <record id="quant_kb_bahan_susu_segar" model="stock.quant" context="{'inventory_mode': True}">
+        <field name="product_id" ref="bahan_susu_segar"/>
+        <field name="location_id" eval="ref('stock.stock_location_stock')"/>
+        <field name="inventory_quantity">11850</field>
+    </record>
+    <record id="quant_kb_bahan_gula_aren" model="stock.quant" context="{'inventory_mode': True}">
+        <field name="product_id" ref="bahan_gula_aren"/>
+        <field name="location_id" eval="ref('stock.stock_location_stock')"/>
+        <field name="inventory_quantity">2730</field>
+    </record>
+    <record id="quant_kb_bahan_roti_tawar" model="stock.quant" context="{'inventory_mode': True}">
+        <field name="product_id" ref="bahan_roti_tawar"/>
+        <field name="location_id" eval="ref('stock.stock_location_stock')"/>
+        <field name="inventory_quantity">28</field>
+    </record>
+    <record id="quant_kb_bahan_mentega" model="stock.quant" context="{'inventory_mode': True}">
+        <field name="product_id" ref="bahan_mentega"/>
+        <field name="location_id" eval="ref('stock.stock_location_stock')"/>
+        <field name="inventory_quantity">910</field>
+    </record>
+    <record id="quant_kb_bahan_bubuk_cokelat" model="stock.quant" context="{'inventory_mode': True}">
+        <field name="product_id" ref="bahan_bubuk_cokelat"/>
+        <field name="location_id" eval="ref('stock.stock_location_stock')"/>
+        <field name="inventory_quantity">575</field>
+    </record>
+    <record id="quant_kb_bahan_pisang" model="stock.quant" context="{'inventory_mode': True}">
+        <field name="product_id" ref="bahan_pisang"/>
+        <field name="location_id" eval="ref('stock.stock_location_stock')"/>
+        <field name="inventory_quantity">40</field>
+    </record>
+    <record id="quant_kb_bahan_tepung_terigu" model="stock.quant" context="{'inventory_mode': True}">
+        <field name="product_id" ref="bahan_tepung_terigu"/>
+        <field name="location_id" eval="ref('stock.stock_location_stock')"/>
+        <field name="inventory_quantity">2400</field>
+    </record>
+    <record id="quant_kb_menu_pisang_goreng_cokelat" model="stock.quant" context="{'inventory_mode': True}">
+        <field name="product_id" ref="menu_pisang_goreng_cokelat"/>
+        <field name="location_id" eval="ref('stock.stock_location_stock')"/>
+        <field name="inventory_quantity">20</field>
+    </record>
+    <record id="quant_ts_bahan_tepung_terigu" model="stock.quant" context="{'inventory_mode': True}">
+        <field name="product_id" ref="bahan_tepung_terigu"/>
+        <field name="location_id" model="stock.warehouse" eval="obj().browse(ref('warehouse_tamansari')).lot_stock_id.id"/>
+        <field name="inventory_quantity">9700</field>
+    </record>
+    <record id="quant_ts_bahan_bubuk_cokelat" model="stock.quant" context="{'inventory_mode': True}">
+        <field name="product_id" ref="bahan_bubuk_cokelat"/>
+        <field name="location_id" model="stock.warehouse" eval="obj().browse(ref('warehouse_tamansari')).lot_stock_id.id"/>
+        <field name="inventory_quantity">2310</field>
+    </record>
+    <record id="quant_ts_bahan_pisang" model="stock.quant" context="{'inventory_mode': True}">
+        <field name="product_id" ref="bahan_pisang"/>
+        <field name="location_id" model="stock.warehouse" eval="obj().browse(ref('warehouse_tamansari')).lot_stock_id.id"/>
+        <field name="inventory_quantity">27</field>
+    </record>
+    <record id="quant_ts_menu_pisang_goreng_cokelat" model="stock.quant" context="{'inventory_mode': True}">
+        <field name="product_id" ref="menu_pisang_goreng_cokelat"/>
+        <field name="location_id" model="stock.warehouse" eval="obj().browse(ref('warehouse_tamansari')).lot_stock_id.id"/>
+        <field name="inventory_quantity">22</field>
+    </record>
+    <function model="stock.quant" name="action_apply_inventory">
+        <value eval="[ref('quant_kb_bahan_kopi_arabika'), ref('quant_kb_bahan_susu_segar'), ref('quant_kb_bahan_gula_aren'), ref('quant_kb_bahan_roti_tawar'), ref('quant_kb_bahan_mentega'), ref('quant_kb_bahan_bubuk_cokelat'), ref('quant_kb_bahan_pisang'), ref('quant_kb_bahan_tepung_terigu'), ref('quant_kb_menu_pisang_goreng_cokelat'), ref('quant_ts_bahan_tepung_terigu'), ref('quant_ts_bahan_bubuk_cokelat'), ref('quant_ts_bahan_pisang'), ref('quant_ts_menu_pisang_goreng_cokelat')]"/>
+    </function>
+</odoo>

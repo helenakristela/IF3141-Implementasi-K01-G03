@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Kanban dikelompokkan per status: tampilan utama untuk layar dapur atau bar. -->
+    <record id="imah_tiket_produksi_view_kanban" model="ir.ui.view">
+        <field name="name">imah.tiket.produksi.kanban</field>
+        <field name="model">imah.tiket.produksi</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="false" group_create="false"
+                    group_delete="false" group_edit="false" class="o_kanban_small_column">
+                <field name="state"/>
+                <field name="name"/>
+                <field name="tujuan_id"/>
+                <field name="table_info"/>
+                <field name="waktu_masuk"/>
+                <progressbar field="jenis_tujuan" colors='{"dapur": "warning", "bar": "info"}'/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <strong class="o_kanban_record_title"><field name="name"/></strong>
+                                <field name="jenis_tujuan" widget="badge"/>
+                            </div>
+                            <div class="text-muted">
+                                <field name="tujuan_id"/> · <field name="table_info"/>
+                            </div>
+                            <div class="o_kanban_record_bottom mt-2">
+                                <div class="oe_kanban_bottom_left">
+                                    <span><field name="waktu_masuk"/></span>
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <button name="action_mulai" type="object" string="Mulai"
+                                            class="btn btn-sm btn-primary" invisible="state != 'baru'"/>
+                                    <button name="action_selesai" type="object" string="Selesai"
+                                            class="btn btn-sm btn-success" invisible="state != 'diproses'"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="imah_tiket_produksi_view_tree" model="ir.ui.view">
+        <field name="name">imah.tiket.produksi.tree</field>
+        <field name="model">imah.tiket.produksi</field>
+        <field name="arch" type="xml">
+            <tree decoration-muted="state == 'selesai'" decoration-info="state == 'diproses'">
+                <field name="name"/>
+                <field name="pos_order_id"/>
+                <field name="tujuan_id"/>
+                <field name="pos_config_id" optional="show"/>
+                <field name="table_info" optional="show"/>
+                <field name="waktu_masuk"/>
+                <field name="durasi_menit" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'baru'"
+                       decoration-info="state == 'diproses'"
+                       decoration-success="state == 'selesai'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="imah_tiket_produksi_view_form" model="ir.ui.view">
+        <field name="name">imah.tiket.produksi.form</field>
+        <field name="model">imah.tiket.produksi</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mulai" type="object" string="Mulai Diproses"
+                            class="btn-primary" invisible="state != 'baru'"/>
+                    <button name="action_selesai" type="object" string="Selesai"
+                            class="btn-primary" invisible="state != 'diproses'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="baru,diproses,selesai"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="pos_order_id"/>
+                            <field name="tujuan_id"/>
+                            <field name="pos_config_id"/>
+                            <field name="table_info"/>
+                        </group>
+                        <group>
+                            <field name="waktu_masuk"/>
+                            <field name="waktu_mulai"/>
+                            <field name="waktu_selesai"/>
+                            <field name="durasi_menit" widget="float_time" invisible="state != 'selesai'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Item" name="item">
+                            <field name="line_ids">
+                                <tree>
+                                    <field name="product_id"/>
+                                    <field name="qty"/>
+                                    <field name="catatan"/>
+                                </tree>
+                            </field>
+                            <field name="catatan" placeholder="Catatan untuk tiket ini"/>
+                        </page>
+                        <page string="Riwayat Status" name="riwayat">
+                            <field name="riwayat_ids">
+                                <tree>
+                                    <field name="waktu"/>
+                                    <field name="status_lama"/>
+                                    <field name="status_baru"/>
+                                    <field name="user_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="imah_tiket_produksi_view_search" model="ir.ui.view">
+        <field name="name">imah.tiket.produksi.search</field>
+        <field name="model">imah.tiket.produksi</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="pos_order_id"/>
+                <field name="tujuan_id"/>
+                <filter name="filter_aktif" string="Belum Selesai" domain="[('state', '!=', 'selesai')]"/>
+                <filter name="filter_dapur" string="Dapur" domain="[('jenis_tujuan', '=', 'dapur')]"/>
+                <filter name="filter_bar" string="Bar" domain="[('jenis_tujuan', '=', 'bar')]"/>
+                <separator/>
+                <filter name="filter_hari_ini" string="Hari Ini"
+                        domain="[('waktu_masuk', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="group_tujuan" string="Tujuan" context="{'group_by': 'tujuan_id'}"/>
+                    <filter name="group_cabang" string="Cabang" context="{'group_by': 'pos_config_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="imah_tiket_produksi_action" model="ir.actions.act_window">
+        <field name="name">Tiket Produksi</field>
+        <field name="res_model">imah.tiket.produksi</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{'search_default_filter_aktif': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada tiket</p>
+            <p>Tiket dibuat otomatis saat pesanan POS dibayar, sesuai kategori menu dan tujuan produksinya.</p>
+        </field>
+    </record>
+</odoo>

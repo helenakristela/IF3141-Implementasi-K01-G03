@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Gudang bawaan dipakai sebagai cabang Kebon Bibit, lalu dibuat gudang Tamansari. -->
+    <record id="stock.warehouse0" model="stock.warehouse">
+        <field name="name">Kebon Bibit</field>
+    </record>
+    <record id="warehouse_tamansari" model="stock.warehouse">
+        <field name="name">Tamansari</field>
+        <field name="code">TS</field>
+    </record>
+</odoo>

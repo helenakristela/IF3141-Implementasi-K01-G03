@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="partner_kopi_priangan" model="res.partner">
+        <field name="name">CV Kopi Priangan</field>
+        <field name="is_company" eval="True"/>
+        <field name="city">Bandung</field>
+        <field name="country_id" ref="base.id"/>
+        <field name="supplier_rank">1</field>
+    </record>
+    <record id="partner_susu_lembang" model="res.partner">
+        <field name="name">Toko Susu Lembang</field>
+        <field name="is_company" eval="True"/>
+        <field name="city">Lembang</field>
+        <field name="country_id" ref="base.id"/>
+        <field name="supplier_rank">1</field>
+    </record>
+    <record id="partner_pak_asep" model="res.partner">
+        <field name="name">Pak Asep</field>
+        <field name="parent_id" ref="partner_susu_lembang"/>
+        <field name="type">contact</field>
+        <field name="city">Lembang</field>
+    </record>
+    <record id="partner_agen_lpg" model="res.partner">
+        <field name="name">Agen LPG Kebon Bibit</field>
+        <field name="is_company" eval="True"/>
+        <field name="city">Bandung</field>
+        <field name="country_id" ref="base.id"/>
+        <field name="supplier_rank">1</field>
+    </record>
+</odoo>

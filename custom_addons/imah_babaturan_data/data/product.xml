@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Produk didefinisikan sebagai product.product. Odoo otomatis membuat xmlid
+         <id>_product_template untuk template-nya, dipakai oleh pemasok dan resep. -->
+    <!-- Bahan baku: dibeli dan dilacak stoknya, tidak dijual di POS. -->
+    <record id="bahan_kopi_arabika" model="product.product">
+        <field name="name">Kopi Arabika Bubuk</field>
+        <field name="detailed_type">product</field>
+        <field name="categ_id" ref="product_categ_bahan_baku"/>
+        <field name="uom_id" ref="uom.product_uom_gram"/>
+        <field name="uom_po_id" ref="uom.product_uom_gram"/>
+        <field name="standard_price">250</field>
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="seller_bahan_kopi_arabika" model="product.supplierinfo">
+        <field name="partner_id" ref="partner_kopi_priangan"/>
+        <field name="product_tmpl_id" ref="bahan_kopi_arabika_product_template"/>
+        <field name="min_qty">1</field>
+        <field name="price">250</field>
+        <field name="delay">1</field>
+    </record>
+    <record id="bahan_susu_segar" model="product.product">
+        <field name="name">Susu Segar</field>
+        <field name="detailed_type">product</field>
+        <field name="categ_id" ref="product_categ_bahan_baku"/>
+        <field name="uom_id" ref="uom_ml"/>
+        <field name="uom_po_id" ref="uom_ml"/>
+        <field name="standard_price">20</field>
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="seller_bahan_susu_segar" model="product.supplierinfo">
+        <field name="partner_id" ref="partner_susu_lembang"/>
+        <field name="product_tmpl_id" ref="bahan_susu_segar_product_template"/>
+        <field name="min_qty">1</field>
+        <field name="price">20</field>
+        <field name="delay">1</field>
+    </record>
+    <record id="bahan_gula_aren" model="product.product">
+        <field name="name">Gula Aren</field>
+        <field name="detailed_type">product</field>
+        <field name="categ_id" ref="product_categ_bahan_baku"/>
+        <field name="uom_id" ref="uom_ml"/>
+        <field name="uom_po_id" ref="uom_ml"/>
+        <field name="standard_price">30</field>
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="bahan_bubuk_cokelat" model="product.product">
+        <field name="name">Bubuk Cokelat</field>
+        <field name="detailed_type">product</field>
+        <field name="categ_id" ref="product_categ_bahan_baku"/>
+        <field name="uom_id" ref="uom.product_uom_gram"/>
+        <field name="uom_po_id" ref="uom.product_uom_gram"/>
+        <field name="standard_price">200</field>
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="seller_bahan_bubuk_cokelat" model="product.supplierinfo">
+        <field name="partner_id" ref="partner_kopi_priangan"/>
+        <field name="product_tmpl_id" ref="bahan_bubuk_cokelat_product_template"/>
+        <field name="min_qty">1</field>
+        <field name="price">200</field>
+        <field name="delay">1</field>
+    </record>
+    <record id="bahan_mentega" model="product.product">
+        <field name="name">Mentega</field>
+        <field name="detailed_type">product</field>
+        <field name="categ_id" ref="product_categ_bahan_baku"/>
+        <field name="uom_id" ref="uom.product_uom_gram"/>
+        <field name="uom_po_id" ref="uom.product_uom_gram"/>
+        <field name="standard_price">100</field>
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="seller_bahan_mentega" model="product.supplierinfo">
+        <field name="partner_id" ref="partner_susu_lembang"/>
+        <field name="product_tmpl_id" ref="bahan_mentega_product_template"/>
+        <field name="min_qty">1</field>
+        <field name="price">100</field>
+        <field name="delay">1</field>
+    </record>
+    <record id="bahan_roti_tawar" model="product.product">
+        <field name="name">Roti Tawar</field>
+        <field name="detailed_type">product</field>
+        <field name="categ_id" ref="product_categ_bahan_baku"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="standard_price">2500</field>
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="seller_bahan_roti_tawar" model="product.supplierinfo">
+        <field name="partner_id" ref="partner_susu_lembang"/>
+        <field name="product_tmpl_id" ref="bahan_roti_tawar_product_template"/>
+        <field name="min_qty">1</field>
+        <field name="price">2500</field>
+        <field name="delay">1</field>
+    </record>
+    <record id="bahan_pisang" model="product.product">
+        <field name="name">Pisang</field>
+        <field name="detailed_type">product</field>
+        <field name="categ_id" ref="product_categ_bahan_baku"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="standard_price">2000</field>
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="bahan_tepung_terigu" model="product.product">
+        <field name="name">Tepung Terigu</field>
+        <field name="detailed_type">product</field>
+        <field name="categ_id" ref="product_categ_bahan_baku"/>
+        <field name="uom_id" ref="uom.product_uom_gram"/>
+        <field name="uom_po_id" ref="uom.product_uom_gram"/>
+        <field name="standard_price">15</field>
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+
+    <!-- Menu: dijual di POS sesuai kategori. Menu bertipe Kit tidak dilacak stoknya sendiri. -->
+    <record id="menu_americano" model="product.product">
+        <field name="name">Americano</field>
+        <field name="detailed_type">consu</field>
+        <field name="categ_id" ref="product_categ_menu"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">18000</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="available_in_pos" eval="True"/>
+        <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_kopi')])]"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="menu_kopi_susu_babaturan" model="product.product">
+        <field name="name">Kopi Susu Babaturan</field>
+        <field name="detailed_type">consu</field>
+        <field name="categ_id" ref="product_categ_menu"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">22000</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="available_in_pos" eval="True"/>
+        <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_kopi')])]"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="menu_cokelat_panas" model="product.product">
+        <field name="name">Cokelat Panas</field>
+        <field name="detailed_type">consu</field>
+        <field name="categ_id" ref="product_categ_menu"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">20000</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="available_in_pos" eval="True"/>
+        <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_non_kopi')])]"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="menu_pisang_goreng" model="product.product">
+        <field name="name">Pisang Goreng</field>
+        <field name="detailed_type">consu</field>
+        <field name="categ_id" ref="product_categ_menu"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">15000</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="available_in_pos" eval="True"/>
+        <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_makanan')])]"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="menu_pisang_goreng_cokelat" model="product.product">
+        <field name="name">Pisang Goreng Cokelat</field>
+        <field name="detailed_type">product</field>
+        <field name="categ_id" ref="product_categ_menu"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">17000</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="available_in_pos" eval="True"/>
+        <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_makanan')])]"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="menu_roti_bakar_mentega" model="product.product">
+        <field name="name">Roti Bakar Mentega</field>
+        <field name="detailed_type">consu</field>
+        <field name="categ_id" ref="product_categ_menu"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">18000</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="available_in_pos" eval="True"/>
+        <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_makanan')])]"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="menu_bihun_goreng" model="product.product">
+        <field name="name">Bihun Goreng</field>
+        <field name="detailed_type">product</field>
+        <field name="categ_id" ref="product_categ_menu"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">18000</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_categ_makanan')])]"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+</odoo>
