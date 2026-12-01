@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="imah_pemesanan_mandiri.CartPage" t-inherit="pos_self_order.CartPage" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('order-cart-content')]" position="inside">
+            <div t-if="pengambilan.tampil" class="imah-pengambilan position-fixed top-0 start-0 w-100 h-100 d-flex align-items-end align-items-md-center justify-content-center"
+                 style="background: rgba(0, 0, 0, 0.45); z-index: 1050;">
+                <div class="bg-view rounded-top rounded-md p-4 w-100" style="max-width: 32rem; max-height: 100%; overflow-y: auto;">
+                    <h2 class="fw-bolder mb-3">Jadwal Pengambilan</h2>
+
+                    <label class="form-label fw-bold">Hari</label>
+                    <div class="d-flex gap-2 mb-3">
+                        <t t-foreach="daftarHari" t-as="hari" t-key="hari.value">
+                            <button type="button" t-on-click="() => this.pilihHari(hari.value)"
+                                    t-attf-class="btn flex-grow-1 {{ pengambilan.hari === hari.value ? 'btn-primary' : 'btn-secondary' }}"
+                                    t-esc="hari.label"/>
+                        </t>
+                    </div>
+
+                    <label class="form-label fw-bold">Slot Waktu</label>
+                    <div t-if="daftarSlot.length" class="d-flex flex-wrap gap-2 mb-3">
+                        <t t-foreach="daftarSlot" t-as="slot" t-key="slot.value">
+                            <button type="button" t-on-click="() => this.pengambilan.slot = slot.value"
+                                    t-attf-class="btn {{ pengambilan.slot === slot.value ? 'btn-primary' : 'btn-secondary' }}"
+                                    t-esc="slot.label"/>
+                        </t>
+                    </div>
+                    <p t-else="" class="text-muted mb-3">Tidak ada slot tersisa hari ini. Pilih Besok.</p>
+
+                    <h3 class="fw-bold mt-2 mb-2">Data Pemesan</h3>
+                    <input class="form-control mb-2" type="text" placeholder="Nama" t-model="pengambilan.nama"/>
+                    <input class="form-control mb-2" type="email" placeholder="Email (opsional)" t-model="pengambilan.email"/>
+                    <input class="form-control mb-3" type="tel" placeholder="Nomor telepon" t-model="pengambilan.telepon"/>
+
+                    <p t-if="pengambilan.galat" class="text-danger" t-esc="pengambilan.galat"/>
+
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-secondary flex-grow-1" t-on-click="batalPengambilan">Kembali</button>
+                        <button type="button" class="btn btn-primary flex-grow-1" t-on-click="konfirmasiPengambilan">Konfirmasi</button>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

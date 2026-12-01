@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu QR tampil dalam Bahasa Indonesia (Pesan Sekarang, Bawa Pulang), dengan
+         Bahasa Inggris sebagai pilihan. Bahasa backend pengguna tidak berubah. -->
+    <function model="pos.config" name="_imah_siapkan_bahasa"/>
+</odoo>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_pos_form_pengambilan" model="ir.ui.view">
+        <field name="name">pos.order.form.pengambilan</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <group string="Pengambilan Bawa Pulang" name="imah_pengambilan" invisible="not imah_waktu_ambil">
+                    <group>
+                        <field name="imah_waktu_ambil"/>
+                        <field name="imah_nama_pelanggan"/>
+                    </group>
+                    <group>
+                        <field name="imah_telepon" widget="phone"/>
+                        <field name="imah_email" widget="email"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_order_tree_pengambilan" model="ir.ui.view">
+        <field name="name">pos.order.tree.pengambilan</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="imah_nama_pelanggan" optional="show"/>
+                <field name="imah_waktu_ambil" optional="show"/>
+            </field>
+        </field>
+    </record>
+</odoo>
