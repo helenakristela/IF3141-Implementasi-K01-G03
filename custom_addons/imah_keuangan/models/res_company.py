@@ -85,7 +85,10 @@ class ResCompany(models.Model):
             if metode and not metode.imah_komisi_persen:
                 metode.sudo().imah_komisi_persen = persen
 
-        # Bagian keuangan memakai fitur akuntansi lengkap (jurnal dan rekonsiliasi).
-        wulan = self.env.ref("imah_babaturan_data.user_wulan", raise_if_not_found=False)
-        if wulan:
-            wulan.sudo().groups_id = [(4, self.env.ref("account.group_account_user").id)]
+        # Bagian keuangan dan admin memakai fitur akuntansi lengkap (jurnal, rekonsiliasi,
+        # laba rugi). Pada Odoo Community grup ini tidak aktif secara bawaan.
+        grup = self.env.ref("account.group_account_user")
+        for xmlid in ("imah_babaturan_data.user_wulan", "base.user_admin"):
+            user = self.env.ref(xmlid, raise_if_not_found=False)
+            if user and grup not in user.groups_id:
+                user.sudo().groups_id = [(4, grup.id)]
