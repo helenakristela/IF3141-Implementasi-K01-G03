@@ -115,6 +115,52 @@ class PosConfig(models.Model):
             for config in configs:
                 if metode not in config.payment_method_ids and not config.has_active_session:
                     config.sudo().payment_method_ids = [(4, metode.id)]
+        self._imah_siapkan_metode_kasir(company, configs)
+
+    @api.model
+    def _imah_siapkan_metode_kasir(self, company, configs):
+        """Menyamakan metode pembayaran kasir dengan instance daring: Tunai, Kartu,
+        dan Akun Pelanggan, selain GoFood dan GrabFood."""
+        Method = self.env["pos.payment.method"].sudo()
+        for config in configs:
+            for tunai in config.payment_method_ids.filtered("is_cash_count"):
+                if tunai.name != "Tunai":
+                    tunai.name = "Tunai"
+        bank = self.env["account.journal"].sudo().search(
+            [("type", "=", "bank"), ("code", "=", "BNK1"), ("company_id", "=", company.id)],
+            limit=1,
+        )
+        kartu = _cari_atau_buat(
+            Method,
+            "imah_kanal_eksternal.metode_kartu",
+            [("name", "=", "Kartu"), ("company_id", "=", company.id)],
+            {"name": "Kartu", "journal_id": bank.id, "company_id": company.id},
+        )
+        akun_pelanggan = _cari_atau_buat(
+            Method,
+            "imah_kanal_eksternal.metode_akun_pelanggan",
+            [("name", "=", "Akun Pelanggan"), ("company_id", "=", company.id)],
+            {
+                "name": "Akun Pelanggan",
+                "split_transactions": True,
+                "company_id": company.id,
+            },
+        )
+        kanal = Method.browse(
+            [
+                m.id
+                for m in (
+                    self.env.ref("imah_kanal_eksternal.metode_gofood", raise_if_not_found=False),
+                    self.env.ref("imah_kanal_eksternal.metode_grabfood", raise_if_not_found=False),
+                )
+                if m
+            ]
+        )
+        for config in configs:
+            if config.has_active_session:
+                continue
+            tunai = config.payment_method_ids.filtered("is_cash_count")[:1]
+            config.sudo().payment_method_ids = [(6, 0, (tunai | kartu | akun_pelanggan | kanal).ids)]
 
 
 def _cari_atau_buat(model, xmlid, domain, vals):
