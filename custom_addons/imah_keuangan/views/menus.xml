@@ -17,4 +17,14 @@
               action="account.action_move_in_invoice_type" sequence="40"/>
     <menuitem id="menu_sesi_pos" name="Sesi POS" parent="menu_keuangan"
               action="point_of_sale.action_pos_session" sequence="50"/>
+
+    <menuitem id="menu_laporan" name="Laporan" parent="menu_keuangan_root" sequence="20"/>
+    <menuitem id="menu_laporan_penjualan" name="Penjualan" parent="menu_laporan"
+              action="imah_laporan_penjualan_action" groups="point_of_sale.group_pos_manager" sequence="10"/>
+    <menuitem id="menu_penjualan_kanal" name="Penjualan per Kanal" parent="menu_laporan"
+              action="imah_penjualan_kanal_action" sequence="20"/>
+    <menuitem id="menu_performa_menu" name="Performa Menu" parent="menu_laporan"
+              action="imah_performa_menu_action" groups="point_of_sale.group_pos_manager" sequence="30"/>
+    <menuitem id="menu_laba_rugi" name="Laba Rugi" parent="menu_laporan"
+              action="imah_laporan_laba_rugi_action" groups="account.group_account_readonly" sequence="40"/>
 </odoo>
