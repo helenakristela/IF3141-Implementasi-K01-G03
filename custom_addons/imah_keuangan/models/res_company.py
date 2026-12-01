@@ -48,6 +48,9 @@ class ResCompany(models.Model):
                     [{"xml_id": "imah_keuangan.pajak_ppn_termasuk", "record": pajak, "noupdate": True}]
                 )
         if pajak:
+            # Menu baru yang dibuat pengguna otomatis memakai PPN termasuk harga.
+            if company.account_sale_tax_id != pajak:
+                company.sudo().account_sale_tax_id = pajak
             for xmlid in MENU:
                 menu = self.env.ref(f"imah_babaturan_data.{xmlid}", raise_if_not_found=False)
                 if menu and pajak not in menu.taxes_id:
