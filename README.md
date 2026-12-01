@@ -17,6 +17,17 @@ docker compose up -d
 
 Buka http://localhost:8069. Pada start pertama Odoo membuat database `odoo_app` (nama dari `ODOO_DB_NAME`); tunggu beberapa saat sampai halaman login muncul. Login awal: `admin` / `admin`. **Ganti password admin** setelah login.
 
+## Modul Imah Babaturan
+
+| Modul | Fitur |
+|---|---|
+| `imah_babaturan_data` | F-01 sampai F-03: cabang, akun peran, kategori, menu, bahan, pemasok, resep, POS, Self-Ordering, stok awal |
+| `imah_kanal_eksternal` | F-06: pesanan GoFood/GrabFood dan transaksi historis OPaper/ShopeeFood |
+| `imah_tiket_produksi` | F-07: tiket Bar/Dapur dan status pengerjaan |
+| `imah_pengadaan` | F-10, F-11: reorder rule, persetujuan pembelian, Acknowledge |
+| `imah_keuangan` | F-12, F-13: PPN, rekonsiliasi kanal online, laporan penjualan dan laba rugi |
+| `imah_riwayat_aktivitas` | F-14: riwayat perubahan data, stok, POS, dan pembelian |
+
 ## Commands
 
 | Keperluan | Perintah |
