@@ -95,3 +95,10 @@ class ResCompany(models.Model):
             user = self.env.ref(xmlid, raise_if_not_found=False)
             if user and grup not in user.groups_id:
                 user.sudo().groups_id = [(4, grup.id)]
+
+        # Owner, Finance, dan Support Manager mengekspor laporan ke .xlsx (FR-17).
+        ekspor = self.env.ref("base.group_allow_export")
+        for xmlid in ("user_budi", "user_wulan", "user_agus"):
+            user = self.env.ref(f"imah_babaturan_data.{xmlid}", raise_if_not_found=False)
+            if user and ekspor not in user.groups_id:
+                user.sudo().groups_id = [(4, ekspor.id)]

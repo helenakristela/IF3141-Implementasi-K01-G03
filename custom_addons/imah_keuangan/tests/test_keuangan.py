@@ -226,3 +226,8 @@ class TestKeuangan(TransactionCase):
             self.env["imah.rekonsiliasi.kanal"].with_user(self.rina).search([])
         with self.assertRaises(AccessError):
             self.env["imah.laporan.laba.rugi"].with_user(self.rina).search([])
+
+    def test_owner_dapat_ekspor_laporan(self):
+        for user in (self.budi, self.wulan):
+            self.assertTrue(user.has_group("base.group_allow_export"))
+        self.assertFalse(self.rina.has_group("base.group_allow_export"))
