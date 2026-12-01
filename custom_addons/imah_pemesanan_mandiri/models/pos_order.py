@@ -19,6 +19,16 @@ class PosOrder(models.Model):
     imah_telepon = fields.Char(string="Telepon Pemesan", readonly=True)
     imah_email = fields.Char(string="Email Pemesan", readonly=True)
 
+    def _imah_info_meja(self):
+        if self.take_away and self.imah_nama_pelanggan:
+            return _("Bawa Pulang: %s", self.imah_nama_pelanggan)
+        return super()._imah_info_meja()
+
+    def _imah_kirim_ke_produksi(self):
+        """Pesanan dari menu QR langsung diteruskan ke Bar/Dapur (hanya item yang belum
+        ditiketkan), tanpa menunggu kasir menekan Order."""
+        self.sudo()._buat_tiket_produksi(sumber="bayar")
+
     @api.model
     def _imah_validasi_pengambilan(self, data):
         """Memvalidasi jadwal dan identitas pesanan Bawa Pulang dari menu QR.

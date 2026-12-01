@@ -27,3 +27,8 @@ class PosConfig(models.Model):
                         "self_ordering_available_language_ids": [(6, 0, (indonesia | inggris).ids)],
                     }
                 )
+                # Tombol utama menu QR: "Pesan Sekarang" dalam Bahasa Indonesia.
+                tautan = self.env["pos_self_order.custom_link"].search(
+                    [("pos_config_ids", "in", config.ids), ("url", "like", "/products")]
+                )
+                tautan.with_context(lang="id_ID").write({"name": "Pesan Sekarang"})

@@ -80,17 +80,13 @@ class PosOrder(models.Model):
                 if tujuan:
                     item_per_tujuan[tujuan].append((produk, selisih, catatan))
 
-            meja = (
-                order.table_id.display_name
-                if "table_id" in order._fields and order.table_id
-                else False
-            )
+            info_meja = order._imah_info_meja()
             for tujuan, items in item_per_tujuan.items():
                 tikets |= Tiket.create(
                     {
                         "pos_order_id": order.id,
                         "tujuan_id": tujuan.id,
-                        "table_info": meja or order.partner_id.name or order.pos_reference,
+                        "table_info": info_meja,
                         "line_ids": [
                             (0, 0, {"product_id": p.id, "qty": q, "catatan": c or False})
                             for p, q, c in items
@@ -98,6 +94,16 @@ class PosOrder(models.Model):
                     }
                 )
         return tikets
+
+    def _imah_info_meja(self):
+        """Keterangan tujuan antar pada tiket: nomor meja, pelanggan, atau nomor pesanan."""
+        self.ensure_one()
+        meja = (
+            self.table_id.display_name
+            if "table_id" in self._fields and self.table_id
+            else False
+        )
+        return meja or self.partner_id.name or self.pos_reference
 
     def action_buat_tiket_produksi(self):
         """Tombol manual untuk pesanan yang dibayar sebelum tujuan produksi disiapkan."""

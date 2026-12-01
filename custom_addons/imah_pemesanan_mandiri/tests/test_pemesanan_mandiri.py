@@ -39,3 +39,32 @@ class TestPemesananMandiri(TransactionCase):
         self.assertEqual(config.self_ordering_default_language_id.code, "id_ID")
         self.assertTrue(config.self_ordering_takeaway)
         self.assertEqual(config.self_ordering_mode, "mobile")
+
+    def test_pesanan_qr_langsung_jadi_tiket(self):
+        config = self.env.ref("imah_babaturan_data.pos_config_kebon_bibit")
+        config.open_ui()
+        session = config.current_session_id or self.env["pos.session"].create(
+            {"config_id": config.id, "user_id": self.env.uid}
+        )
+        kopi = self.env.ref("imah_babaturan_data.menu_kopi_susu_babaturan")
+        order = self.env["pos.order"].create(
+            {
+                "session_id": session.id,
+                "amount_tax": 0, "amount_total": 22000, "amount_paid": 0, "amount_return": 0,
+                "lines": [(0, 0, {"product_id": kopi.id, "qty": 1, "price_unit": 22000,
+                                  "price_subtotal": 22000, "price_subtotal_incl": 22000})],
+            }
+        )
+        order._imah_kirim_ke_produksi()
+        self.assertEqual(order.state, "draft")
+        self.assertEqual(
+            order.tiket_produksi_ids.tujuan_id,
+            self.env.ref("imah_babaturan_data.tujuan_bar_kebon_bibit"),
+        )
+        order._imah_kirim_ke_produksi()
+        self.assertEqual(len(order.tiket_produksi_ids), 1)
+
+    def test_tombol_pesan_sekarang(self):
+        config = self.env.ref("imah_babaturan_data.pos_config_kebon_bibit")
+        tautan = self.env["pos_self_order.custom_link"].search([("pos_config_ids", "in", config.ids)])
+        self.assertIn("Pesan Sekarang", tautan.with_context(lang="id_ID").mapped("name"))

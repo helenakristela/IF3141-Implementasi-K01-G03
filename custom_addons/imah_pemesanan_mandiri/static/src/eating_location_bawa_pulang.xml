@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Terjemahan bawaan Odoo 17 untuk "Take Out" tetap "Take Out"; dalam Bahasa
+         Indonesia pilihan ini ditampilkan sebagai "Bawa Pulang" seperti di instance daring. -->
+    <t t-name="imah_pemesanan_mandiri.EatingLocationPage" t-inherit="pos_self_order.EatingLocationPage" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o_kiosk_eating_location_away')]/h3" position="replace">
+            <h3 t-if="selfOrder.currentLanguage?.code?.startsWith('id')">Bawa Pulang</h3>
+            <h3 t-else="">Take Out</h3>
+        </xpath>
+    </t>
+</templates>

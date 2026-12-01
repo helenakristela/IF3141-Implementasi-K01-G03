@@ -13,7 +13,16 @@ class ImahPosSelfOrderController(PosSelfOrderController):
             pos_config = self._verify_pos_config(access_token)
             nilai = pos_config.env["pos.order"]._imah_validasi_pengambilan(pengambilan)
         hasil = super().process_new_order(order, access_token, table_identifier, device_type)
+        pos_config = self._verify_pos_config(access_token)
+        pesanan = pos_config.env["pos.order"].browse(hasil["id"])
         if nilai:
-            pos_config = self._verify_pos_config(access_token)
-            pos_config.env["pos.order"].browse(hasil["id"]).write(nilai)
+            pesanan.write(nilai)
+        pesanan._imah_kirim_ke_produksi()
+        return hasil
+
+    @http.route()
+    def update_existing_order(self, order, access_token, table_identifier):
+        hasil = super().update_existing_order(order, access_token, table_identifier)
+        pos_config = self._verify_pos_config(access_token)
+        pos_config.env["pos.order"].browse(hasil["id"])._imah_kirim_ke_produksi()
         return hasil
