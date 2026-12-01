@@ -1,7 +1,7 @@
 {
     "name": "Imah Babaturan - Data Induk",
     "summary": "Konfigurasi dan data induk Imah Babaturan: cabang, kategori, menu, bahan, pemasok, resep, akun peran",
-    "version": "17.0.1.1.1",
+    "version": "17.0.1.2.0",
     "license": "LGPL-3",
     "author": "IF3141",
     "category": "Hidden",
@@ -35,5 +35,6 @@
         "data/stock.xml",
         "data/penyesuaian.xml",
         "data/pos_pengaturan.xml",
+        "data/logo.xml",
     ],
 }

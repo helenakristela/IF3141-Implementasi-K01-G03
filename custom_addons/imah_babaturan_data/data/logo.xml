@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Logo perusahaan untuk halaman login, laporan, dan struk POS. -->
+    <record id="base.main_company" model="res.company">
+        <field name="logo" type="base64" file="imah_babaturan_data/static/description/logo.png"/>
+    </record>
+</odoo>
