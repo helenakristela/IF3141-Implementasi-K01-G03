@@ -71,6 +71,7 @@
         <!-- Pesanan draf dan yang dibatalkan tidak termasuk penjualan. -->
         <field name="domain">[('state', 'in', ('paid', 'done', 'invoiced'))]</field>
         <field name="context">{
+            'imah_nama_cabang': True,
             'pivot_measures': ['price_total', 'product_qty', 'nbr_lines'],
             'pivot_row_groupby': ['config_id'],
             'pivot_column_groupby': ['date:day'],
@@ -90,6 +91,7 @@
         <!-- Pesanan draf dan yang dibatalkan tidak termasuk penjualan. -->
         <field name="domain">[('state', 'in', ('paid', 'done', 'invoiced'))]</field>
         <field name="context">{
+            'imah_nama_cabang': True,
             'pivot_measures': ['product_qty', 'price_total'],
             'pivot_row_groupby': ['product_id'],
             'graph_measure': 'product_qty',
@@ -158,6 +160,7 @@
             (0, 0, {'view_mode': 'pivot', 'view_id': ref('imah_penjualan_kanal_view_pivot')}),
             (0, 0, {'view_mode': 'tree', 'view_id': ref('imah_penjualan_kanal_view_tree')})]"/>
         <field name="search_view_id" ref="imah_penjualan_kanal_view_search"/>
+        <field name="context">{'imah_nama_cabang': True}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_empty_folder">Belum ada pembayaran</p>
             <p>Penjualan dikelompokkan menurut metode pembayaran: Tunai, GoFood, GrabFood, dan lainnya.</p>

@@ -250,3 +250,7 @@ class TestKeuangan(TransactionCase):
         for user in (self.budi, self.wulan):
             self.assertTrue(user.has_group("base.group_allow_export"))
         self.assertFalse(self.rina.has_group("base.group_allow_export"))
+
+    def test_nama_cabang_di_laporan(self):
+        self.assertIn("not used", self.ts.display_name)
+        self.assertEqual(self.ts.with_context(imah_nama_cabang=True).display_name, "Tamansari")
