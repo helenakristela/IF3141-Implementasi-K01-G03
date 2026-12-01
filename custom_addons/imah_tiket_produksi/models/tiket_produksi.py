@@ -1,16 +1,23 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
+# Tahap tiket mengikuti layar persiapan: To Cook (dibuat), Ready (siap diantar),
+# Completed (sudah diserahkan).
 STATUS = [
-    ("baru", "Belum Diproses"),
-    ("diproses", "Sedang Diproses"),
-    ("selesai", "Selesai"),
+    ("baru", "To Cook"),
+    ("diproses", "Ready"),
+    ("selesai", "Completed"),
 ]
 
 # Urutan perpindahan status yang diperbolehkan.
 TRANSISI = {
     "baru": "diproses",
     "diproses": "selesai",
+}
+# Reset mengembalikan tiket satu tahap jika petugas salah klik.
+MUNDUR = {
+    "diproses": "baru",
+    "selesai": "diproses",
 }
 
 
@@ -57,11 +64,17 @@ class ImahTiketProduksi(models.Model):
         group_expand="_group_expand_state",
     )
     waktu_masuk = fields.Datetime(default=fields.Datetime.now, readonly=True)
-    waktu_mulai = fields.Datetime(string="Mulai Diproses", readonly=True)
-    waktu_selesai = fields.Datetime(readonly=True)
+    waktu_mulai = fields.Datetime(string="Waktu Ready", readonly=True)
+    waktu_selesai = fields.Datetime(string="Waktu Completed", readonly=True)
+    menit_menunggu = fields.Integer(
+        string="Menit Sejak Masuk", compute="_compute_menit_menunggu"
+    )
     durasi_menit = fields.Float(compute="_compute_durasi", store=True)
     line_ids = fields.One2many(
         "imah.tiket.produksi.line", "tiket_id", string="Item", readonly=True
+    )
+    ringkasan_item = fields.Text(
+        string="Item", compute="_compute_ringkasan_item", store=True
     )
     riwayat_ids = fields.One2many(
         "imah.tiket.produksi.riwayat",
@@ -71,18 +84,31 @@ class ImahTiketProduksi(models.Model):
     )
     catatan = fields.Text()
 
-    _sql_constraints = [
-        (
-            "pesanan_tujuan_unik",
-            "unique(pos_order_id, tujuan_id)",
-            "Satu pesanan hanya memiliki satu tiket untuk setiap tujuan produksi.",
-        )
-    ]
-
     @api.model
     def _group_expand_state(self, states, domain, order):
         # Kolom Belum Diproses, Sedang Diproses, dan Selesai selalu tampil di kanban.
         return [key for key, _label in STATUS]
+
+    @api.depends("line_ids.qty", "line_ids.product_id", "line_ids.catatan")
+    def _compute_ringkasan_item(self):
+        for tiket in self:
+            tiket.ringkasan_item = "\n".join(
+                f"{line.qty:g}x {line.product_id.name}"
+                + (f" ({line.catatan})" if line.catatan else "")
+                for line in tiket.line_ids
+            )
+
+    @api.depends("waktu_masuk", "waktu_selesai")
+    def _compute_menit_menunggu(self):
+        # Penghitung waktu sejak tiket masuk; berhenti saat tiket Completed.
+        sekarang = fields.Datetime.now()
+        for tiket in self:
+            akhir = tiket.waktu_selesai or sekarang
+            tiket.menit_menunggu = (
+                int((akhir - tiket.waktu_masuk).total_seconds() // 60)
+                if tiket.waktu_masuk
+                else 0
+            )
 
     @api.depends("waktu_masuk", "waktu_selesai")
     def _compute_durasi(self):
@@ -145,6 +171,23 @@ class ImahTiketProduksi(models.Model):
 
     def action_selesai(self):
         return self.ubah_status("selesai")
+
+    def action_reset(self):
+        """Mengembalikan tiket satu tahap (Completed ke Ready, Ready ke To Cook)."""
+        for tiket in self:
+            status_lama = tiket.state
+            status_baru = MUNDUR.get(status_lama)
+            if not status_baru:
+                raise UserError(
+                    _("Tiket %s masih berada pada tahap pertama.", tiket.name)
+                )
+            vals = {"state": status_baru}
+            if status_baru == "baru":
+                vals["waktu_mulai"] = False
+            vals["waktu_selesai"] = False
+            tiket.write(vals)
+            tiket._catat_riwayat(status_lama, status_baru)
+        return True
 
 
 class ImahTiketProduksiLine(models.Model):

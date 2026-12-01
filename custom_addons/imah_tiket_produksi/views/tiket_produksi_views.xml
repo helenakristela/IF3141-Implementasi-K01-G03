@@ -12,6 +12,8 @@
                 <field name="tujuan_id"/>
                 <field name="table_info"/>
                 <field name="waktu_masuk"/>
+                <field name="menit_menunggu"/>
+                <field name="ringkasan_item"/>
                 <progressbar field="jenis_tujuan" colors='{"dapur": "warning", "bar": "info"}'/>
                 <templates>
                     <t t-name="kanban-box">
@@ -23,15 +25,21 @@
                             <div class="text-muted">
                                 <field name="tujuan_id"/> · <field name="table_info"/>
                             </div>
+                            <div class="mt-1 fw-bold" style="white-space: pre-line;">
+                                <field name="ringkasan_item"/>
+                            </div>
                             <div class="o_kanban_record_bottom mt-2">
                                 <div class="oe_kanban_bottom_left">
-                                    <span><field name="waktu_masuk"/></span>
+                                    <span class="fa fa-clock-o me-1" title="Menit sejak masuk"/>
+                                    <span><field name="menit_menunggu"/> mnt</span>
                                 </div>
                                 <div class="oe_kanban_bottom_right">
-                                    <button name="action_mulai" type="object" string="Mulai"
+                                    <button name="action_mulai" type="object" string="Ready"
                                             class="btn btn-sm btn-primary" invisible="state != 'baru'"/>
-                                    <button name="action_selesai" type="object" string="Selesai"
+                                    <button name="action_selesai" type="object" string="Completed"
                                             class="btn btn-sm btn-success" invisible="state != 'diproses'"/>
+                                    <button name="action_reset" type="object" string="Reset"
+                                            class="btn btn-sm btn-secondary" invisible="state == 'baru'"/>
                                 </div>
                             </div>
                         </div>
@@ -51,7 +59,9 @@
                 <field name="tujuan_id"/>
                 <field name="pos_config_id" optional="show"/>
                 <field name="table_info" optional="show"/>
+                <field name="ringkasan_item" optional="show"/>
                 <field name="waktu_masuk"/>
+                <field name="menit_menunggu" optional="show"/>
                 <field name="durasi_menit" optional="hide"/>
                 <field name="state" widget="badge"
                        decoration-warning="state == 'baru'"
@@ -67,10 +77,12 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_mulai" type="object" string="Mulai Diproses"
+                    <button name="action_mulai" type="object" string="Ready"
                             class="btn-primary" invisible="state != 'baru'"/>
-                    <button name="action_selesai" type="object" string="Selesai"
+                    <button name="action_selesai" type="object" string="Completed"
                             class="btn-primary" invisible="state != 'diproses'"/>
+                    <button name="action_reset" type="object" string="Reset"
+                            invisible="state == 'baru'"/>
                     <field name="state" widget="statusbar" statusbar_visible="baru,diproses,selesai"/>
                 </header>
                 <sheet>
@@ -86,6 +98,7 @@
                         </group>
                         <group>
                             <field name="waktu_masuk"/>
+                            <field name="menit_menunggu"/>
                             <field name="waktu_mulai"/>
                             <field name="waktu_selesai"/>
                             <field name="durasi_menit" widget="float_time" invisible="state != 'selesai'"/>
@@ -130,7 +143,7 @@
                 <field name="name"/>
                 <field name="pos_order_id"/>
                 <field name="tujuan_id"/>
-                <filter name="filter_aktif" string="Belum Selesai" domain="[('state', '!=', 'selesai')]"/>
+                <filter name="filter_aktif" string="Belum Completed" domain="[('state', '!=', 'selesai')]"/>
                 <filter name="filter_dapur" string="Dapur" domain="[('jenis_tujuan', '=', 'dapur')]"/>
                 <filter name="filter_bar" string="Bar" domain="[('jenis_tujuan', '=', 'bar')]"/>
                 <separator/>
@@ -152,7 +165,7 @@
         <field name="context">{'search_default_filter_hari_ini': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Belum ada tiket</p>
-            <p>Tiket dibuat otomatis saat pesanan POS dibayar, sesuai kategori menu dan tujuan produksinya.</p>
+            <p>Tiket dibuat saat kasir menekan Order di layar POS (atau saat pesanan dibayar), sesuai kategori menu dan tujuan produksinya.</p>
         </field>
     </record>
 </odoo>

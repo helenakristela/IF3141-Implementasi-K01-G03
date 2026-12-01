@@ -37,6 +37,11 @@ class ImahTujuanProduksi(models.Model):
     )
     active = fields.Boolean(default=True)
     tiket_count = fields.Integer(compute="_compute_tiket_count", string="Tiket Aktif")
+    rata_rata_menit = fields.Float(
+        string="Rata-rata Pengerjaan (menit)",
+        compute="_compute_rata_rata",
+        help="Rata-rata waktu dari tiket masuk sampai Completed.",
+    )
 
     def _compute_tiket_count(self):
         data = self.env["imah.tiket.produksi"]._read_group(
@@ -47,6 +52,16 @@ class ImahTujuanProduksi(models.Model):
         counts = {tujuan.id: count for tujuan, count in data}
         for tujuan in self:
             tujuan.tiket_count = counts.get(tujuan.id, 0)
+
+    def _compute_rata_rata(self):
+        data = self.env["imah.tiket.produksi"]._read_group(
+            [("tujuan_id", "in", self.ids), ("state", "=", "selesai")],
+            ["tujuan_id"],
+            ["durasi_menit:avg"],
+        )
+        rata = {tujuan.id: nilai for tujuan, nilai in data}
+        for tujuan in self:
+            tujuan.rata_rata_menit = rata.get(tujuan.id, 0.0)
 
     @api.constrains("pos_config_id", "pos_categ_ids")
     def _check_kategori_unik_per_cabang(self):

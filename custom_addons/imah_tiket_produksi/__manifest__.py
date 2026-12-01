@@ -1,7 +1,7 @@
 {
     "name": "Imah Babaturan - Tiket Produksi",
     "summary": "Tiket pesanan untuk dapur dan bar beserta status pengerjaannya (UC-07, FR-08, FR-09)",
-    "version": "17.0.1.1.0",
+    "version": "17.0.1.2.0",
     "license": "LGPL-3",
     "author": "IF3141",
     "category": "Sales/Point of Sale",

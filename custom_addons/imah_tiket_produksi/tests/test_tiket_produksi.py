@@ -1,3 +1,5 @@
+import json
+
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
@@ -157,3 +159,46 @@ class TestTiketProduksi(TransactionCase):
     def test_kategori_tidak_boleh_ganda_per_cabang(self):
         with self.assertRaises(ValidationError):
             self.dapur.pos_categ_ids = [(4, self.kat_kopi.id)]
+
+    def _kirim(self, order, items):
+        """Meniru tombol Order di layar kasir: item yang dikirim disimpan pada
+        last_order_preparation_change lalu pesanan draf disinkronkan."""
+        perubahan = {
+            f"uuid-{i} - ": {"product_id": produk.id, "name": produk.name, "note": "", "quantity": qty}
+            for i, (produk, qty) in enumerate(items)
+        }
+        order.last_order_preparation_change = json.dumps(perubahan)
+        return order._buat_tiket_produksi(sumber="kirim")
+
+    def test_tiket_dibuat_saat_kirim_sebelum_bayar(self):
+        self._kirim(self.order, [(self.kopi, 1)])
+        self.assertEqual(self.order.state, "draft")
+        self.assertEqual(self.order.tiket_produksi_ids.tujuan_id, self.bar)
+        # Kirim ulang tanpa perubahan (mis. layar dimuat ulang) tidak menggandakan tiket.
+        self._kirim(self.order, [(self.kopi, 1)])
+        self.assertEqual(len(self.order.tiket_produksi_ids), 1)
+        # Tambahan item hanya membuat tiket untuk selisihnya.
+        baru = self._kirim(self.order, [(self.kopi, 1), (self.pisang, 2)])
+        self.assertEqual(baru.tujuan_id, self.dapur)
+        self.assertEqual(baru.line_ids.qty, 2)
+        # Saat dibayar tidak ada tiket tambahan karena semua item sudah dikirim.
+        self._bayar(self.order)
+        self.assertEqual(len(self.order.tiket_produksi_ids), 2)
+
+    def test_reset_dan_ringkasan(self):
+        self._bayar(self.order)
+        tiket = self.order.tiket_produksi_ids.filtered(lambda t: t.tujuan_id == self.dapur)
+        self.assertEqual(tiket.ringkasan_item, "2x Pisang Uji")
+        with self.assertRaises(UserError):
+            tiket.action_reset()
+        tiket.action_mulai()
+        tiket.action_selesai()
+        self.assertTrue(tiket.waktu_selesai)
+        tiket.action_reset()
+        self.assertEqual(tiket.state, "diproses")
+        self.assertFalse(tiket.waktu_selesai)
+        self.assertEqual(
+            tiket.riwayat_ids.sorted("id").mapped("status_baru"),
+            ["baru", "diproses", "selesai", "diproses"],
+        )
+        self.assertEqual(dict(tiket._fields["state"].selection)["baru"], "To Cook")
