@@ -21,11 +21,11 @@ class MailTrackingValue(models.Model):
     # Nama model dan field disalin sebagai teks agar pemeriksa yang bukan administrator
     # dapat mencari dan mengelompokkan tanpa hak membaca ir.model.fields.
     imah_model_name = fields.Char(
-        string="Jenis Data", related="field_id.model_id.name", store=True
+        string="Jenis Data", compute="_compute_imah_field", store=True, compute_sudo=True
     )
     imah_field_key = fields.Char(related="field_id.name", store=True, index=True)
     imah_field_name = fields.Char(
-        string="Field", related="field_id.field_description", store=True
+        string="Nama Field", compute="_compute_imah_field", store=True, compute_sudo=True
     )
     imah_res_model = fields.Char(related="mail_message_id.model", store=True)
     imah_res_id = fields.Many2oneReference(
@@ -36,6 +36,12 @@ class MailTrackingValue(models.Model):
     )
     imah_nilai_lama = fields.Char(string="Nilai Lama", compute="_compute_imah_nilai")
     imah_nilai_baru = fields.Char(string="Nilai Baru", compute="_compute_imah_nilai")
+
+    @api.depends("field_id")
+    def _compute_imah_field(self):
+        for track in self:
+            track.imah_model_name = track.field_id.model_id.name
+            track.imah_field_name = track.field_id.field_description
 
     @api.depends("mail_message_id")
     def _compute_imah_record_name(self):
