@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="imah_transaksi_historis_view_tree" model="ir.ui.view">
+        <field name="name">imah.transaksi.historis.tree</field>
+        <field name="model">imah.transaksi.historis</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date"/>
+                <field name="name"/>
+                <field name="kanal_penjualan"/>
+                <field name="id_transaksi_eksternal"/>
+                <field name="kode_cabang_pos"/>
+                <field name="pos_config_id" optional="show"/>
+                <field name="kode_produk"/>
+                <field name="product_id" optional="show"/>
+                <field name="kuantitas" sum="Kuantitas"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="value" sum="Total"/>
+                <field name="status_historis" widget="badge" decoration-success="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="imah_transaksi_historis_view_form" model="ir.ui.view">
+        <field name="name">imah.transaksi.historis.form</field>
+        <field name="model">imah.transaksi.historis</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="status_historis" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="mis. Pesanan ShopeeFood meja online"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="kanal_penjualan"/>
+                            <field name="id_transaksi_eksternal"/>
+                            <field name="kode_cabang_pos" placeholder="KB atau TS"/>
+                            <field name="pos_config_id"/>
+                        </group>
+                        <group>
+                            <field name="kode_produk" placeholder="mis. KOPI_SUSU"/>
+                            <field name="product_id"/>
+                            <field name="kuantitas"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="value"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="imah_transaksi_historis_view_search" model="ir.ui.view">
+        <field name="name">imah.transaksi.historis.search</field>
+        <field name="model">imah.transaksi.historis</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="id_transaksi_eksternal"/>
+                <field name="product_id"/>
+                <filter name="filter_selesai" string="Transaksi Selesai" domain="[('status_historis', '=', 'selesai')]"/>
+                <filter name="filter_opaper" string="OPaper" domain="[('kanal_penjualan', '=', 'opaper')]"/>
+                <filter name="filter_shopeefood" string="ShopeeFood" domain="[('kanal_penjualan', '=', 'shopeefood')]"/>
+                <filter name="filter_date" string="Tanggal" date="date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_kanal" string="Kanal" context="{'group_by': 'kanal_penjualan'}"/>
+                    <filter name="group_cabang" string="Cabang" context="{'group_by': 'pos_config_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="imah_transaksi_historis_action" model="ir.actions.act_window">
+        <field name="name">Transaksi Historis</field>
+        <field name="res_model">imah.transaksi.historis</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Catat transaksi ShopeeFood atau impor CSV OPaper</p>
+            <p>Gunakan menu tiga titik, Import records, untuk mengunggah berkas CSV OPaper.
+               Transaksi historis tidak membuat POS Order maupun perpindahan stok.</p>
+        </field>
+    </record>
+</odoo>

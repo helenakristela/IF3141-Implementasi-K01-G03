@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_config_view_tree_kode_cabang" model="ir.ui.view">
+        <field name="name">pos.config.tree.kode.cabang</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_config_tree"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="imah_kode_cabang"/>
+            </field>
+        </field>
+    </record>
+</odoo>

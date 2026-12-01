@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_kanal_eksternal" name="Kanal Eksternal"
+              parent="point_of_sale.menu_point_root" sequence="15"/>
+    <menuitem id="menu_penerimaan_transaksi" name="Pesanan Eksternal"
+              parent="menu_kanal_eksternal" action="imah_penerimaan_transaksi_action" sequence="10"/>
+    <menuitem id="menu_transaksi_historis" name="Transaksi Historis"
+              parent="menu_kanal_eksternal" action="imah_transaksi_historis_action" sequence="20"/>
+</odoo>

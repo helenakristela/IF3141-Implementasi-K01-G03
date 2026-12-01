@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_penerimaan_pos_user,imah.penerimaan.transaksi pos user,model_imah_penerimaan_transaksi,point_of_sale.group_pos_user,1,1,1,0
+access_penerimaan_pos_manager,imah.penerimaan.transaksi pos manager,model_imah_penerimaan_transaksi,point_of_sale.group_pos_manager,1,1,1,1
+access_historis_pos_user,imah.transaksi.historis pos user,model_imah_transaksi_historis,point_of_sale.group_pos_user,1,1,1,0
+access_historis_pos_manager,imah.transaksi.historis pos manager,model_imah_transaksi_historis,point_of_sale.group_pos_manager,1,1,1,1
+access_historis_account_readonly,imah.transaksi.historis finance,model_imah_transaksi_historis,account.group_account_readonly,1,0,0,0

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Kode cabang yang dikirim kanal eksternal: KB untuk Kebon Bibit, TS untuk Tamansari. -->
+    <function model="pos.config" name="write">
+        <value eval="[ref('imah_babaturan_data.pos_config_kebon_bibit')]"/>
+        <value eval="{'imah_kode_cabang': 'KB'}"/>
+    </function>
+    <function model="pos.config" name="write">
+        <value eval="[ref('imah_babaturan_data.pos_config_tamansari')]"/>
+        <value eval="{'imah_kode_cabang': 'TS'}"/>
+    </function>
+
+    <!-- Kode produk menu yang dipakai pesanan eksternal dan berkas OPaper. -->
+    <function model="product.product" name="write">
+        <value eval="[ref('imah_babaturan_data.menu_americano')]"/>
+        <value eval="{'default_code': 'AMERICANO'}"/>
+    </function>
+    <function model="product.product" name="write">
+        <value eval="[ref('imah_babaturan_data.menu_kopi_susu_babaturan')]"/>
+        <value eval="{'default_code': 'KOPI_SUSU'}"/>
+    </function>
+    <function model="product.product" name="write">
+        <value eval="[ref('imah_babaturan_data.menu_cokelat_panas')]"/>
+        <value eval="{'default_code': 'COKELAT_PANAS'}"/>
+    </function>
+    <function model="product.product" name="write">
+        <value eval="[ref('imah_babaturan_data.menu_pisang_goreng')]"/>
+        <value eval="{'default_code': 'PISANG_GORENG'}"/>
+    </function>
+    <function model="product.product" name="write">
+        <value eval="[ref('imah_babaturan_data.menu_pisang_goreng_cokelat')]"/>
+        <value eval="{'default_code': 'PISANG_GORENG_COKELAT'}"/>
+    </function>
+    <function model="product.product" name="write">
+        <value eval="[ref('imah_babaturan_data.menu_roti_bakar_mentega')]"/>
+        <value eval="{'default_code': 'ROTI_BAKAR_MENTEGA'}"/>
+    </function>
+
+    <!-- Jurnal, akun, dan metode pembayaran GoFood/GrabFood. Jika bagan akun belum
+         dimuat, langkah ini dijalankan otomatis setelah bagan akun selesai dimuat. -->
+    <function model="pos.config" name="_imah_siapkan_kanal"/>
+</odoo>

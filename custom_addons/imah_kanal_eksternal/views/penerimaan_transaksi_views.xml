@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="imah_penerimaan_transaksi_view_tree" model="ir.ui.view">
+        <field name="name">imah.penerimaan.transaksi.tree</field>
+        <field name="model">imah.penerimaan.transaksi</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="processing_status == 'done'"
+                  decoration-danger="processing_status == 'rejected'"
+                  decoration-warning="processing_status == 'duplicate'">
+                <field name="name"/>
+                <field name="channel"/>
+                <field name="external_id"/>
+                <field name="branch_code"/>
+                <field name="product_code"/>
+                <field name="quantity"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="total" sum="Total"/>
+                <field name="confirmed"/>
+                <field name="processing_status" widget="badge"
+                       decoration-success="processing_status == 'done'"
+                       decoration-danger="processing_status == 'rejected'"
+                       decoration-warning="processing_status == 'duplicate'"/>
+                <field name="pos_order_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="imah_penerimaan_transaksi_view_form" model="ir.ui.view">
+        <field name="name">imah.penerimaan.transaksi.form</field>
+        <field name="model">imah.penerimaan.transaksi</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_proses_ulang" type="object" string="Proses Ulang"
+                            invisible="processing_status == 'done'"/>
+                    <field name="processing_status" widget="statusbar"
+                           statusbar_visible="pending,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="mis. TEST-POS-001"/></h1>
+                    </div>
+                    <group>
+                        <group string="Kanal">
+                            <field name="channel"/>
+                            <field name="external_id"/>
+                            <field name="branch_code" placeholder="KB atau TS"/>
+                        </group>
+                        <group string="Rincian">
+                            <field name="product_code" placeholder="mis. AMERICANO"/>
+                            <field name="quantity"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="total"/>
+                            <field name="confirmed"/>
+                        </group>
+                    </group>
+                    <group string="Hasil Pemrosesan">
+                        <field name="processing_message"/>
+                        <field name="pos_order_id"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="imah_penerimaan_transaksi_view_search" model="ir.ui.view">
+        <field name="name">imah.penerimaan.transaksi.search</field>
+        <field name="model">imah.penerimaan.transaksi</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="external_id"/>
+                <field name="pos_order_id"/>
+                <filter name="filter_done" string="Berhasil" domain="[('processing_status', '=', 'done')]"/>
+                <filter name="filter_rejected" string="Ditolak" domain="[('processing_status', '=', 'rejected')]"/>
+                <filter name="filter_duplicate" string="Duplikat" domain="[('processing_status', '=', 'duplicate')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_channel" string="Kanal" context="{'group_by': 'channel'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'processing_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="imah_penerimaan_transaksi_action" model="ir.actions.act_window">
+        <field name="name">Pesanan Eksternal</field>
+        <field name="res_model">imah.penerimaan.transaksi</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Catat pesanan GoFood atau GrabFood</p>
+            <p>Isi kanal, ID transaksi, kode cabang (KB/TS), kode produk, kuantitas, dan total.
+               Pesanan yang valid langsung menjadi POS Order beserta tiket produksinya.</p>
+        </field>
+    </record>
+</odoo>
