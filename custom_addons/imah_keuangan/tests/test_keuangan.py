@@ -189,13 +189,31 @@ class TestKeuangan(TransactionCase):
         self.assertAlmostEqual(data["4_beban"], -166800, 2)
 
     def test_laporan_penjualan(self):
+        # Domain yang sama dengan menu Laporan Penjualan dan Performa Menu.
+        domain_laporan = self.env.ref("imah_keuangan.imah_performa_menu_action").domain
+        self.assertIn("paid", domain_laporan)
+        self.assertNotIn("cancel", domain_laporan)
+        # Pesanan yang dibatalkan sebelum dibayar (tanpa pembayaran).
+        self.env["pos.order"].create(
+            {
+                "session_id": self.session.id,
+                "state": "cancel",
+                "amount_tax": 0,
+                "amount_total": 18000,
+                "amount_paid": 0,
+                "amount_return": 0,
+                "lines": [(0, 0, {"product_id": self.americano.id, "qty": 1, "price_unit": 18000,
+                                  "price_subtotal": 18000, "price_subtotal_incl": 18000})],
+            }
+        )
         Laporan = self.env["report.pos.order"].with_user(self.budi)
-        total = Laporan.read_group([("config_id", "=", self.kb.id)], ["price_total"], [])
+        sah = [("state", "in", ("paid", "done", "invoiced"))]
+        total = Laporan.read_group([("config_id", "=", self.kb.id)] + sah, ["price_total"], [])
         self.assertAlmostEqual(total[0]["price_total"], 202000, 0)
         per_menu = {
             g["product_id"][0]: (g["product_qty"], g["price_total"])
             for g in Laporan.read_group(
-                [("config_id", "=", self.kb.id)],
+                [("config_id", "=", self.kb.id)] + sah,
                 ["product_qty", "price_total"],
                 ["product_id"],
             )
@@ -203,6 +221,7 @@ class TestKeuangan(TransactionCase):
         self.assertEqual(per_menu[self.kopi_susu.id][0], 5)
         self.assertAlmostEqual(per_menu[self.kopi_susu.id][1], 110000, 0)
         self.assertEqual(per_menu[self.pisang.id][0], 0)
+        self.assertEqual(per_menu[self.americano.id][0], 2)
         self.assertFalse(Laporan.search_count([("config_id", "=", self.ts.id)]))
 
         Kanal = self.env["pos.payment"].with_user(self.budi)

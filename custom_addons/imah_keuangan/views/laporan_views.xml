@@ -68,6 +68,8 @@
         <field name="name">Laporan Penjualan</field>
         <field name="res_model">report.pos.order</field>
         <field name="view_mode">pivot,graph</field>
+        <!-- Pesanan draf dan yang dibatalkan tidak termasuk penjualan. -->
+        <field name="domain">[('state', 'in', ('paid', 'done', 'invoiced'))]</field>
         <field name="context">{
             'pivot_measures': ['price_total', 'product_qty', 'nbr_lines'],
             'pivot_row_groupby': ['config_id'],
@@ -85,6 +87,8 @@
         <field name="name">Performa Menu</field>
         <field name="res_model">report.pos.order</field>
         <field name="view_mode">pivot,graph</field>
+        <!-- Pesanan draf dan yang dibatalkan tidak termasuk penjualan. -->
+        <field name="domain">[('state', 'in', ('paid', 'done', 'invoiced'))]</field>
         <field name="context">{
             'pivot_measures': ['product_qty', 'price_total'],
             'pivot_row_groupby': ['product_id'],
