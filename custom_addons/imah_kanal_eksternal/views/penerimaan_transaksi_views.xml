@@ -32,7 +32,7 @@
             <form>
                 <header>
                     <button name="action_proses_ulang" type="object" string="Proses Ulang"
-                            invisible="processing_status == 'done'"/>
+                            invisible="processing_status == 'done' or not id"/>
                     <field name="processing_status" widget="statusbar"
                            statusbar_visible="pending,done"/>
                 </header>
