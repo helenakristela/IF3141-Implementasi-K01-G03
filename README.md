@@ -21,12 +21,23 @@ Buka http://localhost:8069. Pada start pertama Odoo membuat database `odoo_app` 
 
 | Modul | Fitur |
 |---|---|
-| `imah_babaturan_data` | F-01 sampai F-03: cabang, akun peran, kategori, menu, bahan, pemasok, resep, POS, Self-Ordering, stok awal |
-| `imah_kanal_eksternal` | F-06: pesanan GoFood/GrabFood dan transaksi historis OPaper/ShopeeFood |
-| `imah_tiket_produksi` | F-07: tiket Bar/Dapur dan status pengerjaan |
-| `imah_pengadaan` | F-10, F-11: reorder rule, persetujuan pembelian, Acknowledge |
-| `imah_keuangan` | F-12, F-13: PPN, rekonsiliasi kanal online, laporan penjualan dan laba rugi |
+| `imah_babaturan_data` | F-01 sampai F-03: cabang, akun peran, kategori, menu, bahan, pemasok, resep, POS, Self-Ordering, stok awal, logo |
+| `imah_kasir` | F-04: refund dan pembatalan pesanan hanya oleh SPV Kasir, denah meja per cabang |
+| `imah_pemesanan_mandiri` | F-05: menu QR berbahasa Indonesia, jadwal pengambilan Bawa Pulang, tiket langsung ke Bar/Dapur |
+| `imah_kanal_eksternal` | F-04, F-06: metode pembayaran kasir, pesanan GoFood/GrabFood, transaksi historis OPaper/ShopeeFood |
+| `imah_tiket_produksi` | F-07: tiket Bar/Dapur saat Order ditekan, tahap To Cook, Ready, Completed |
+| `imah_persediaan` | F-09: alasan bahan terbuang (Scrap Reason) |
+| `imah_pengadaan` | F-10, F-11: reorder rule, persetujuan pembelian Rp1.000.000, Acknowledge |
+| `imah_keuangan` | F-12, F-13: PPN, rekonsiliasi kanal online, laporan penjualan, performa menu, laba rugi |
 | `imah_riwayat_aktivitas` | F-14: riwayat perubahan data, stok, POS, dan pembelian |
+
+Pasang semua modul sekaligus lalu siapkan kata sandi akun peran (isi `IMAH_DEMO_PASSWORD` di `.env`):
+
+```bash
+docker compose run --rm web odoo -d odoo_app -i imah_babaturan_data,imah_kasir,imah_pemesanan_mandiri,imah_kanal_eksternal,imah_persediaan,imah_pengadaan,imah_keuangan,imah_riwayat_aktivitas --stop-after-init
+./scripts/siapkan_akun_demo.sh        # Windows: scripts\siapkan_akun_demo.cmd
+docker compose up -d
+```
 
 ## Commands
 
