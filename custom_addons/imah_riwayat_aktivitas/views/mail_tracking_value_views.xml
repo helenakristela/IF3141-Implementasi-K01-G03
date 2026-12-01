@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_tracking_value_view_tree_riwayat" model="ir.ui.view">
+        <field name="name">mail.tracking.value.tree.riwayat</field>
+        <field name="model">mail.tracking.value</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0" default_order="imah_waktu desc">
+                <field name="imah_waktu"/>
+                <field name="imah_pengguna_id" widget="many2one_avatar_user"/>
+                <field name="imah_model_name"/>
+                <field name="imah_record_name"/>
+                <field name="imah_field_name"/>
+                <field name="imah_nilai_lama"/>
+                <field name="imah_nilai_baru"/>
+                <button name="action_buka_data" type="object" icon="fa-external-link"
+                        title="Buka data"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="mail_tracking_value_view_search_riwayat" model="ir.ui.view">
+        <field name="name">mail.tracking.value.search.riwayat</field>
+        <field name="model">mail.tracking.value</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="imah_pengguna_id"/>
+                <field name="imah_record_name"/>
+                <field name="imah_model_name"/>
+                <field name="imah_field_name"/>
+                <filter name="filter_hari_ini" string="Hari Ini"
+                        domain="[('imah_waktu', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_waktu" string="Waktu" date="imah_waktu"/>
+                <separator/>
+                <filter name="filter_menu" string="Data Menu"
+                        domain="[('imah_res_model', 'in', ('product.template', 'product.product'))]"/>
+                <filter name="filter_pembelian" string="Pesanan Pembelian"
+                        domain="[('imah_res_model', '=', 'purchase.order')]"/>
+                <filter name="filter_pos" string="Transaksi POS"
+                        domain="[('imah_res_model', 'in', ('pos.order', 'pos.session'))]"/>
+                <filter name="filter_keuangan" string="Keuangan"
+                        domain="[('imah_res_model', 'in', ('account.move', 'imah.rekonsiliasi.kanal'))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_pengguna" string="Pengguna" context="{'group_by': 'imah_pengguna_id'}"/>
+                    <filter name="group_model" string="Jenis Data" context="{'group_by': 'imah_model_name'}"/>
+                    <filter name="group_tanggal" string="Tanggal" context="{'group_by': 'imah_waktu:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="riwayat_perubahan_data_action" model="ir.actions.act_window">
+        <field name="name">Perubahan Data</field>
+        <field name="res_model">mail.tracking.value</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="mail_tracking_value_view_tree_riwayat"/>
+        <field name="search_view_id" ref="mail_tracking_value_view_search_riwayat"/>
+        <field name="context">{'search_default_group_tanggal': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">Belum ada perubahan data yang tercatat</p>
+            <p>Perubahan harga menu, status pesanan pembelian, rekonsiliasi, dan data lain yang
+               dilacak tampil di sini beserta pengguna dan waktunya.</p>
+        </field>
+    </record>
+
+    <!-- Riwayat pergerakan stok khusus penyesuaian dan bahan terbuang. -->
+    <record id="riwayat_pergerakan_stok_action" model="ir.actions.act_window">
+        <field name="name">Pergerakan Stok</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="context">{'search_default_filter_last_12_months': 0, 'create': 0}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">Belum ada pergerakan stok</p>
+            <p>Filter berdasarkan produk dan tanggal. Kolom Reference memuat alasan penyesuaian.</p>
+        </field>
+    </record>
+</odoo>

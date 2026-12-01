@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_riwayat_aktivitas" model="ir.module.category">
+        <field name="name">Riwayat Aktivitas</field>
+        <field name="sequence">70</field>
+    </record>
+
+    <!-- Pemeriksa: Support Manager dan Owner yang menelusuri aktivitas pengguna. -->
+    <record id="group_pemeriksa" model="res.groups">
+        <field name="name">Pemeriksa</field>
+        <field name="category_id" ref="module_category_riwayat_aktivitas"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_admin')),
+                                   (4, ref('imah_babaturan_data.user_agus')),
+                                   (4, ref('imah_babaturan_data.user_budi'))]"/>
+    </record>
+</odoo>

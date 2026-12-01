@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Layar Riwayat Aktivitas (P-19). -->
+    <menuitem id="menu_riwayat_root" name="Riwayat Aktivitas" groups="group_pemeriksa"
+              sequence="70" web_icon="imah_riwayat_aktivitas,static/description/icon.png"/>
+    <menuitem id="menu_perubahan_data" name="Perubahan Data" parent="menu_riwayat_root"
+              action="riwayat_perubahan_data_action" sequence="10"/>
+    <menuitem id="menu_pergerakan_stok" name="Pergerakan Stok" parent="menu_riwayat_root"
+              action="riwayat_pergerakan_stok_action" groups="stock.group_stock_user" sequence="20"/>
+    <menuitem id="menu_pesanan_pos" name="Pesanan POS" parent="menu_riwayat_root"
+              action="point_of_sale.action_pos_pos_form" groups="point_of_sale.group_pos_user" sequence="30"/>
+    <menuitem id="menu_pesanan_pembelian" name="Pesanan Pembelian" parent="menu_riwayat_root"
+              action="purchase.purchase_form_action" groups="purchase.group_purchase_user" sequence="40"/>
+</odoo>

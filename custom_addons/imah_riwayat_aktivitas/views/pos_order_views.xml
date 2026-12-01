@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Daftar pesanan POS dapat dicari dan dikelompokkan menurut kasir yang bertugas. -->
+    <record id="view_pos_order_filter_kasir" model="ir.ui.view">
+        <field name="name">pos.order.search.kasir</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="employee_id" string="Kasir"/>
+                <filter name="filter_refund" string="Refund" domain="[('amount_total', '&lt;', 0)]"/>
+                <filter name="group_kasir" string="Kasir" context="{'group_by': 'employee_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_order_tree_kasir" model="ir.ui.view">
+        <field name="name">pos.order.tree.kasir</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="session_id" position="after">
+                <field name="employee_id" string="Kasir" optional="show"/>
+            </field>
+        </field>
+    </record>
+</odoo>
