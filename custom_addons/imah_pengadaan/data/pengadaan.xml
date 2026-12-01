@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pemasok uji yang dipakai pada skenario F-10 dan F-11 (data simulasi). -->
+    <record id="partner_pemasok_uji_a" model="res.partner">
+        <field name="name">Pemasok Uji A</field>
+        <field name="is_company" eval="True"/>
+        <field name="email">pemasok.uji.a@imahbabaturan.test</field>
+        <field name="city">Bandung</field>
+        <field name="country_id" ref="base.id"/>
+        <field name="supplier_rank">1</field>
+    </record>
+
+    <!-- Pesanan pembelian bernilai Rp1.000.000 atau lebih harus disetujui Owner
+         (pengguna dengan hak Administrator pada Purchase). -->
+    <function model="res.company" name="write">
+        <value eval="[ref('base.main_company')]"/>
+        <value eval="{'po_double_validation': 'two_step', 'po_double_validation_amount': 1000000}"/>
+    </function>
+
+    <function model="stock.warehouse.orderpoint" name="_imah_siapkan_batas_stok"/>
+</odoo>
