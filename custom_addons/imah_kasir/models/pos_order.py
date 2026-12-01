@@ -40,7 +40,9 @@ class PosConfig(models.Model):
         for kode in ("kebon_bibit", "tamansari"):
             config = self.env.ref(f"imah_babaturan_data.pos_config_{kode}", raise_if_not_found=False)
             denah = self.env.ref(f"imah_babaturan_data.floor_{kode}", raise_if_not_found=False)
-            if not config or not denah:
+            # Odoo menolak perubahan denah selama sesi kasir masih terbuka; denah
+            # dirapikan pada pemasangan atau upgrade berikutnya.
+            if not config or not denah or config.has_active_session:
                 continue
             for floor in config.floor_ids - denah:
                 floor.pos_config_ids = [(3, config.id)]
