@@ -76,7 +76,7 @@ class ImahTiketProduksi(models.Model):
         "imah.tiket.produksi.line", "tiket_id", string="Item", readonly=True
     )
     ringkasan_item = fields.Text(
-        string="Item", compute="_compute_ringkasan_item", store=True
+        string="Ringkasan Item", compute="_compute_ringkasan_item", store=True
     )
     riwayat_ids = fields.One2many(
         "imah.tiket.produksi.riwayat",
