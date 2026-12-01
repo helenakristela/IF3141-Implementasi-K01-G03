@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pengaturan POS dari instance daring (F-04, F-05).
+         Stok diperbarui setiap pesanan dibayar, bukan saat sesi ditutup, sehingga porsi
+         siap jual dan bahan Kit langsung berkurang (F-06, F-08). -->
+    <function model="res.company" name="write">
+        <value eval="[ref('base.main_company')]"/>
+        <value eval="{'point_of_sale_update_stock_quantities': 'real'}"/>
+    </function>
+
+    <!-- Pemesanan mandiri QR: pelanggan memesan dari meja (QR menu + Ordering) atau
+         memilih bawa pulang, lalu membayar di kasir. -->
+    <function model="pos.config" name="write">
+        <value eval="[ref('pos_config_kebon_bibit'), ref('pos_config_tamansari')]"/>
+        <value eval="{
+            'self_ordering_mode': 'mobile',
+            'self_ordering_service_mode': 'table',
+            'self_ordering_pay_after': 'meal',
+            'self_ordering_takeaway': True,
+        }"/>
+    </function>
+</odoo>
