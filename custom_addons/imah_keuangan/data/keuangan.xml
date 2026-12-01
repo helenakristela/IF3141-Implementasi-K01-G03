@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Produk biaya untuk tagihan Agen LPG (biaya operasional, bukan bahan baku). -->
+    <record id="produk_gas_lpg" model="product.product">
+        <field name="name">Gas LPG</field>
+        <field name="detailed_type">service</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="available_in_pos" eval="False"/>
+        <field name="standard_price">150000</field>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+
+    <!-- Pajak, akun beban, komisi kanal, dan hak akses keuangan. Jika bagan akun belum
+         dimuat, langkah ini dijalankan otomatis setelah bagan akun selesai dimuat. -->
+    <function model="res.company" name="_imah_siapkan_keuangan"/>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rekonsiliasi_readonly,imah.rekonsiliasi.kanal readonly,model_imah_rekonsiliasi_kanal,account.group_account_readonly,1,0,0,0
+access_rekonsiliasi_user,imah.rekonsiliasi.kanal user,model_imah_rekonsiliasi_kanal,account.group_account_user,1,1,1,0
+access_rekonsiliasi_manager,imah.rekonsiliasi.kanal manager,model_imah_rekonsiliasi_kanal,account.group_account_manager,1,1,1,1
