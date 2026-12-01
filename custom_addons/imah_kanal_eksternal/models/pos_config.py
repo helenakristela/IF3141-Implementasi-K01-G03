@@ -33,6 +33,14 @@ class PosConfig(models.Model):
                 )
 
     @api.model
+    def post_install_pos_localisation(self, companies=False):
+        """Metode Tunai per cabang dibuat modul data pada titik ini, sehingga penyesuaian
+        metode pembayaran kasir dijalankan ulang setelahnya."""
+        res = super().post_install_pos_localisation(companies=companies)
+        self._imah_siapkan_kanal()
+        return res
+
+    @api.model
     def _imah_cari_cabang(self, kode):
         """Mencari POS berdasarkan kode cabang (KB/TS) atau nama cabang."""
         kode = (kode or "").strip()
