@@ -69,7 +69,9 @@ class ImahTiketProduksi(models.Model):
     menit_menunggu = fields.Integer(
         string="Menit Sejak Masuk", compute="_compute_menit_menunggu"
     )
-    durasi_menit = fields.Float(compute="_compute_durasi", store=True)
+    durasi_menit = fields.Float(
+        string="Durasi (menit)", compute="_compute_durasi", store=True
+    )
     line_ids = fields.One2many(
         "imah.tiket.produksi.line", "tiket_id", string="Item", readonly=True
     )

@@ -30,7 +30,7 @@
                 <field name="imah_model_name"/>
                 <field name="imah_field_name"/>
                 <filter name="filter_hari_ini" string="Hari Ini"
-                        domain="[('imah_waktu', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                        domain="[('imah_waktu', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0, 0, 0)).to_utc().strftime('%Y-%m-%d %H:%M:%S'))]"/>
                 <filter name="filter_waktu" string="Waktu" date="imah_waktu"/>
                 <separator/>
                 <filter name="filter_menu" string="Data Menu"

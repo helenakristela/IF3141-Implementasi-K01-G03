@@ -101,7 +101,7 @@
                             <field name="menit_menunggu"/>
                             <field name="waktu_mulai"/>
                             <field name="waktu_selesai"/>
-                            <field name="durasi_menit" widget="float_time" invisible="state != 'selesai'"/>
+                            <field name="durasi_menit" digits="[16, 1]" invisible="state != 'selesai'"/>
                         </group>
                     </group>
                     <notebook>
@@ -148,7 +148,7 @@
                 <filter name="filter_bar" string="Bar" domain="[('jenis_tujuan', '=', 'bar')]"/>
                 <separator/>
                 <filter name="filter_hari_ini" string="Hari Ini"
-                        domain="[('waktu_masuk', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                        domain="[('waktu_masuk', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0, 0, 0)).to_utc().strftime('%Y-%m-%d %H:%M:%S'))]"/>
                 <group expand="0" string="Kelompokkan">
                     <filter name="group_tujuan" string="Tujuan" context="{'group_by': 'tujuan_id'}"/>
                     <filter name="group_cabang" string="Cabang" context="{'group_by': 'pos_config_id'}"/>
