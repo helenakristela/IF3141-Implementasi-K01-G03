@@ -16,7 +16,7 @@ class ImahTransaksiHistoris(models.Model):
     _inherit = ["mail.thread"]
     _order = "date desc, id desc"
 
-    name = fields.Char(string="Deskripsi", required=True)
+    name = fields.Char(string="Description", required=True)
     date = fields.Date(string="Tanggal", default=fields.Date.context_today, required=True)
     kanal_penjualan = fields.Selection(
         KANAL_HISTORIS, string="Kanal Penjualan", required=True
@@ -34,7 +34,7 @@ class ImahTransaksiHistoris(models.Model):
     currency_id = fields.Many2one(
         "res.currency", default=lambda self: self.env.company.currency_id
     )
-    value = fields.Monetary(string="Nilai", required=True)
+    value = fields.Monetary(string="Value", required=True)
     status_historis = fields.Selection(
         [("selesai", "Selesai")], default="selesai", readonly=True
     )
