@@ -18,4 +18,12 @@
         <value eval="[ref('base.group_user')]"/>
         <value eval="{'implied_ids': [(4, ref('uom.group_uom'))]}"/>
     </function>
+
+    <!-- Odoo 17 hanya mengizinkan Inventory Administrator menerapkan stock opname dan
+         koreksi porsi (Apply). Operational Staff menjalankan keduanya pada F-08, F-09,
+         dan skenario FR-18, sehingga Sari diberi hak tersebut. -->
+    <function model="res.users" name="write">
+        <value eval="[ref('user_sari')]"/>
+        <value eval="{'groups_id': [(4, ref('stock.group_stock_manager'))]}"/>
+    </function>
 </odoo>
