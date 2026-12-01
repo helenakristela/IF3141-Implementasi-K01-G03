@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_scrap_form_view_alasan" model="ir.ui.view">
+        <field name="name">stock.scrap.form.alasan</field>
+        <field name="model">stock.scrap</field>
+        <field name="inherit_id" ref="stock.stock_scrap_form_view"/>
+        <field name="arch" type="xml">
+            <field name="origin" position="before">
+                <field name="imah_alasan_id" readonly="state == 'done'"
+                       options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="stock_scrap_tree_view_alasan" model="ir.ui.view">
+        <field name="name">stock.scrap.tree.alasan</field>
+        <field name="model">stock.scrap</field>
+        <field name="inherit_id" ref="stock.stock_scrap_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="scrap_qty" position="after">
+                <field name="imah_alasan_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="imah_alasan_scrap_view_tree" model="ir.ui.view">
+        <field name="name">imah.alasan.scrap.tree</field>
+        <field name="model">imah.alasan.scrap</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="imah_alasan_scrap_action" model="ir.actions.act_window">
+        <field name="name">Scrap Reasons</field>
+        <field name="res_model">imah.alasan.scrap</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_alasan_scrap" name="Scrap Reasons" parent="stock.menu_stock_config_settings"
+              action="imah_alasan_scrap_action" groups="stock.group_stock_manager" sequence="90"/>
+</odoo>

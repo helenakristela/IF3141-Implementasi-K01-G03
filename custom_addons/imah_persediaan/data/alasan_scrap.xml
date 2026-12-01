@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="alasan_rusak_lembap" model="imah.alasan.scrap">
+        <field name="name">Bahan rusak/lembap</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="alasan_kedaluwarsa" model="imah.alasan.scrap">
+        <field name="name">Kedaluwarsa</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="alasan_tumpah" model="imah.alasan.scrap">
+        <field name="name">Tumpah/jatuh</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="alasan_gagal_produksi" model="imah.alasan.scrap">
+        <field name="name">Gagal produksi</field>
+        <field name="sequence">4</field>
+    </record>
+</odoo>
