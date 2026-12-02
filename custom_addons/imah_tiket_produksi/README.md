@@ -31,6 +31,7 @@ hanya tersedia di Odoo Enterprise, sehingga modul ini menggantikannya pada Odoo 
 | `ubahStatus()` | `imah.tiket.produksi.ubah_status()` |
 | Kelas RiwayatStatusTiket | `imah.tiket.produksi.riwayat` |
 | `KategoriMenu.aturTujuanProduksi()` | `imah.tujuan.produksi.pos_categ_ids` |
+| `PorsiSiapJual.tandaiHabis()`, `MenuCabang.ubahStatusJual()` (F-08) | `product.template.action_imah_tandai_habis()`, `action_imah_tersedia_kembali()` |
 
 ## Hak akses
 
