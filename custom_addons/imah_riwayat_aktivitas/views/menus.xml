@@ -8,7 +8,7 @@
     <menuitem id="menu_pergerakan_stok" name="Pergerakan Stok" parent="menu_riwayat_root"
               action="riwayat_pergerakan_stok_action" groups="stock.group_stock_user" sequence="20"/>
     <menuitem id="menu_pesanan_pos" name="Pesanan POS" parent="menu_riwayat_root"
-              action="point_of_sale.action_pos_pos_form" groups="point_of_sale.group_pos_user" sequence="30"/>
+              action="riwayat_pesanan_pos_action" groups="point_of_sale.group_pos_user" sequence="30"/>
     <menuitem id="menu_pesanan_pembelian" name="Pesanan Pembelian" parent="menu_riwayat_root"
               action="purchase.purchase_form_action" groups="purchase.group_purchase_user" sequence="40"/>
 </odoo>

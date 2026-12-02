@@ -13,4 +13,12 @@
             </xpath>
         </field>
     </record>
+
+    <!-- Pesanan POS untuk pemeriksa: kolom Point of Sale menampilkan nama cabang saja. -->
+    <record id="riwayat_pesanan_pos_action" model="ir.actions.act_window">
+        <field name="name">Pesanan POS</field>
+        <field name="res_model">pos.order</field>
+        <field name="view_mode">tree,form,kanban,pivot</field>
+        <field name="context">{'imah_nama_cabang': True}</field>
+    </record>
 </odoo>
