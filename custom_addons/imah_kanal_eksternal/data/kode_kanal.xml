@@ -39,4 +39,7 @@
     <!-- Jurnal, akun, dan metode pembayaran GoFood/GrabFood. Jika bagan akun belum
          dimuat, langkah ini dijalankan otomatis setelah bagan akun selesai dimuat. -->
     <function model="pos.config" name="_imah_siapkan_kanal"/>
+
+    <!-- Pesanan kanal lama dilengkapi uid POS agar layar Orders kasir dapat memuatnya. -->
+    <function model="imah.penerimaan.transaksi" name="_imah_perbaiki_referensi_pos"/>
 </odoo>

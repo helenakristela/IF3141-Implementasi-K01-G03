@@ -46,7 +46,9 @@ class TestKanalEksternal(TransactionCase):
         self.assertEqual(rec.processing_status, "done", rec.processing_message)
         order = rec.pos_order_id
         self.assertEqual(order.state, "paid")
-        self.assertEqual(order.pos_reference, "F06-GOFOOD-GF-TEST-001")
+        self.assertTrue(order.pos_reference.startswith("F06-GOFOOD-GF-TEST-001 "))
+        # Layar Orders di kasir harus dapat memuat pesanan kanal (uid POS terbaca).
+        self.assertTrue(order._export_for_ui(order)["uid"])
         self.assertEqual(order.payment_ids.payment_method_id, self.gofood)
         self.assertEqual(order.amount_total, 18000)
         # Americano diarahkan ke Bar Kebon Bibit.
@@ -67,7 +69,7 @@ class TestKanalEksternal(TransactionCase):
         self.assertEqual(dup.processing_status, "duplicate")
         self.assertEqual(
             self.env["pos.order"].search_count(
-                [("pos_reference", "=", "F06-GOFOOD-GF-TEST-002")]
+                [("pos_reference", "=like", "F06-GOFOOD-GF-TEST-002 %")]
             ),
             1,
         )

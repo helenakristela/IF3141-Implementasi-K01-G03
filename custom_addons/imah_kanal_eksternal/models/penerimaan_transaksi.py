@@ -1,5 +1,12 @@
+import re
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+
+# Layar Orders di kasir membaca uid pesanan dari pos_reference dengan pola ini
+# (point_of_sale/models/pos_order.py, _export_for_ui). Referensi tanpa pola ini
+# membuat daftar pesanan Paid gagal dimuat.
+POLA_UID_POS = re.compile(r"([0-9-]){14,}")
 
 # Kode produk dari platform yang dipetakan ke nama menu (selain kode internal produk).
 PRODUK_ALIAS = {
@@ -27,6 +34,18 @@ FIELD_MASUKAN = {
     "total",
     "confirmed",
 }
+
+
+def _referensi_pos(referensi, session, penerimaan):
+    """Referensi kanal diikuti uid bergaya POS: <sesi>-900-<id penerimaan>. Nomor
+    login 900 tidak dipakai kasir sehingga uid tidak bentrok dengan pesanan POS."""
+    return "%s %05d-900-%04d" % (referensi, session.id, penerimaan.id)
+
+
+def _domain_referensi(referensi):
+    """Pesanan POS untuk referensi kanal, baik format lama maupun yang ber-uid."""
+    pola = referensi.replace("\\", "\\\\").replace("%", r"\%").replace("_", r"\_")
+    return ["|", ("pos_reference", "=", referensi), ("pos_reference", "=like", pola + " %")]
 
 
 def _cari_produk(env, kode):
@@ -91,6 +110,15 @@ class ImahPenerimaanTransaksi(models.Model):
             self._proses()
         return res
 
+    @api.model
+    def _imah_perbaiki_referensi_pos(self):
+        """Pesanan kanal yang dibuat sebelum referensi memuat uid POS dilengkapi
+        uid-nya agar layar Orders di kasir dapat memuat pesanan tersebut."""
+        for rec in self.search([("pos_order_id", "!=", False)]):
+            order = rec.pos_order_id
+            if order.pos_reference and not POLA_UID_POS.search(order.pos_reference):
+                order.pos_reference = _referensi_pos(order.pos_reference, order.session_id, rec)
+
     def action_proses_ulang(self):
         self._proses()
 
@@ -138,9 +166,7 @@ class ImahPenerimaanTransaksi(models.Model):
         # Deteksi duplikat: pesanan POS dengan referensi yang sama atau penerimaan lain
         # dengan kanal dan ID eksternal yang sama.
         referensi = "F06-%s-%s" % (self.channel.upper(), external_id)
-        order_lama = self.env["pos.order"].search(
-            [("pos_reference", "=", referensi)], limit=1
-        )
+        order_lama = self.env["pos.order"].search(_domain_referensi(referensi), limit=1)
         if order_lama:
             return "duplicate", _("Transaksi sudah tercatat pada POS."), order_lama
         penerimaan_lama = self.with_context(active_test=False).search(
@@ -194,7 +220,7 @@ class ImahPenerimaanTransaksi(models.Model):
             {
                 "session_id": session.id,
                 "company_id": config.company_id.id,
-                "pos_reference": referensi,
+                "pos_reference": _referensi_pos(referensi, session, self),
                 "amount_tax": subtotal_incl - subtotal,
                 "amount_total": subtotal_incl,
                 "amount_paid": 0,
