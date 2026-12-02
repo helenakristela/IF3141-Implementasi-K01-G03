@@ -17,6 +17,10 @@ hanya tersedia di Odoo Enterprise, sehingga modul ini menggantikannya pada Odoo 
 4. Tahap hanya boleh berpindah To Cook, Ready, Completed. Lompatan tahap ditolak.
 5. Setiap perubahan status tercatat di tab **Riwayat Status** beserta pengguna dan waktunya.
    Rata-rata waktu pengerjaan tampil pada daftar Tujuan Produksi.
+6. Saat bahan habis atau menu belum diproduksi, Bagian Produksi membuka **Ketersediaan Menu**
+   lalu menekan Tandai Habis. Menu tidak dapat dipesan di kasir maupun pemesanan mandiri (QR)
+   sampai Bagian Produksi menekan Tersedia Kembali. Harga dan data menu lain tetap hanya
+   diubah Support Manager.
 
 ## Pemetaan ke rancangan (MS4)
 
@@ -32,7 +36,7 @@ hanya tersedia di Odoo Enterprise, sehingga modul ini menggantikannya pada Odoo 
 
 | Group | Hak |
 |---|---|
-| Tiket Produksi / Bagian Produksi | Melihat dan memperbarui status tiket untuk tujuan yang ditugaskan kepadanya (record rule) |
+| Tiket Produksi / Bagian Produksi | Melihat dan memperbarui status tiket untuk tujuan yang ditugaskan kepadanya (record rule); menandai menu habis atau tersedia kembali dan membaca kategori POS, tanpa hak ubah data menu lainnya |
 | Tiket Produksi / Manager | Mengatur tujuan produksi, melihat semua tiket, membuat tiket manual dari pesanan |
 
 ## Test
@@ -42,4 +46,5 @@ docker compose run --rm web odoo -d odoo_test -i imah_tiket_produksi --test-enab
 ```
 
 Test mencakup pemecahan tiket per tujuan, pencegahan tiket ganda, urutan status dan riwayat,
-record rule per petugas, serta validasi satu kategori untuk satu tujuan per cabang.
+record rule per petugas, perubahan ketersediaan menu oleh Bagian Produksi, serta validasi
+satu kategori untuk satu tujuan per cabang.

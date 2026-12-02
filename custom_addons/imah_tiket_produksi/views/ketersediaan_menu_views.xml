@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="imah_ketersediaan_menu_view_tree" model="ir.ui.view">
+        <field name="name">product.template.imah.ketersediaan.tree</field>
+        <field name="model">product.template</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <tree string="Ketersediaan Menu" create="0" delete="0" edit="0"
+                  decoration-muted="not available_in_pos">
+                <field name="name" string="Menu"/>
+                <field name="pos_categ_ids" widget="many2many_tags" string="Kategori"/>
+                <field name="available_in_pos" string="Tersedia" widget="boolean" readonly="1"/>
+                <button name="action_imah_tandai_habis" type="object" string="Tandai Habis"
+                        icon="fa-ban" class="btn-link text-danger" invisible="not available_in_pos"/>
+                <button name="action_imah_tersedia_kembali" type="object" string="Tersedia Kembali"
+                        icon="fa-check" class="btn-link" invisible="available_in_pos"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="imah_ketersediaan_menu_view_search" model="ir.ui.view">
+        <field name="name">product.template.imah.ketersediaan.search</field>
+        <field name="model">product.template</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Ketersediaan Menu">
+                <field name="name" string="Menu"/>
+                <field name="pos_categ_ids" string="Kategori"/>
+                <filter name="filter_tersedia" string="Tersedia" domain="[('available_in_pos', '=', True)]"/>
+                <filter name="filter_habis" string="Habis" domain="[('available_in_pos', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="imah_ketersediaan_menu_action" model="ir.actions.act_window">
+        <field name="name">Ketersediaan Menu</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="imah_ketersediaan_menu_view_tree"/>
+        <field name="search_view_id" ref="imah_ketersediaan_menu_view_search"/>
+        <field name="domain">[('pos_categ_ids', '!=', False)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">Belum ada menu POS</p>
+            <p>Menu yang memiliki kategori POS tampil di sini untuk ditandai habis atau tersedia kembali.</p>
+        </field>
+    </record>
+</odoo>

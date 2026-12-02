@@ -202,3 +202,41 @@ class TestTiketProduksi(TransactionCase):
             ["baru", "diproses", "selesai", "diproses"],
         )
         self.assertEqual(dict(tiket._fields["state"].selection)["baru"], "To Cook")
+
+    def test_ketersediaan_menu_oleh_bagian_produksi(self):
+        menu = self.pisang.product_tmpl_id
+        kasir = self.env["res.users"].create(
+            {
+                "name": "Kasir Uji",
+                "login": "kasir_uji_ketersediaan",
+                "groups_id": [(6, 0, self.env.ref("point_of_sale.group_pos_user").ids)],
+            }
+        )
+        # Bagian Produksi tidak memiliki hak ubah produk secara umum.
+        with self.assertRaises(AccessError):
+            menu.with_user(self.petugas_dapur).write({"list_price": 1})
+        # Namun dapat menandai menu habis lalu tersedia kembali.
+        menu.with_user(self.petugas_dapur).action_imah_tandai_habis()
+        self.assertFalse(menu.available_in_pos)
+        if "self_order_available" in menu._fields:
+            self.assertFalse(menu.self_order_available)
+        menu.with_user(self.petugas_dapur).action_imah_tersedia_kembali()
+        self.assertTrue(menu.available_in_pos)
+        self.assertEqual(menu.list_price, 15000)
+        # Pengguna di luar Bagian Produksi ditolak.
+        with self.assertRaises(AccessError):
+            menu.with_user(kasir).action_imah_tandai_habis()
+        self.assertTrue(menu.available_in_pos)
+        # Daftar Ketersediaan Menu dapat dibaca petugas.
+        daftar = self.env["product.template"].with_user(self.petugas_dapur).search(
+            [("pos_categ_ids", "!=", False)]
+        )
+        self.assertIn(menu, daftar)
+        # Dibaca seperti oleh tampilan daftar, termasuk nama kategori POS.
+        daftar.web_read(
+            {
+                "name": {},
+                "pos_categ_ids": {"fields": {"display_name": {}}},
+                "available_in_pos": {},
+            }
+        )

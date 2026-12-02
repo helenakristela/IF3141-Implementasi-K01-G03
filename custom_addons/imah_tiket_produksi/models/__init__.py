@@ -1,1 +1,1 @@
-from . import pos_order, tiket_produksi, tujuan_produksi
+from . import pos_order, product_template, tiket_produksi, tujuan_produksi

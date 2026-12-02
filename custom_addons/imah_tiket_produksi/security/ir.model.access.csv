@@ -8,3 +8,4 @@ access_tiket_line_user,imah.tiket.produksi.line user,model_imah_tiket_produksi_l
 access_tiket_line_manager,imah.tiket.produksi.line manager,model_imah_tiket_produksi_line,group_produksi_manager,1,1,1,1
 access_riwayat_user,imah.tiket.produksi.riwayat user,model_imah_tiket_produksi_riwayat,group_produksi_user,1,0,0,0
 access_riwayat_manager,imah.tiket.produksi.riwayat manager,model_imah_tiket_produksi_riwayat,group_produksi_manager,1,0,0,0
+access_pos_category_produksi,pos.category bagian produksi,point_of_sale.model_pos_category,group_produksi_user,1,0,0,0

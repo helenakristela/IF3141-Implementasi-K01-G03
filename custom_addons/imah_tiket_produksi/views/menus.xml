@@ -5,6 +5,8 @@
               web_icon="imah_tiket_produksi,static/description/icon.png"/>
     <menuitem id="menu_tiket_produksi" name="Tiket" parent="menu_tiket_produksi_root"
               action="imah_tiket_produksi_action" sequence="10"/>
+    <menuitem id="menu_ketersediaan_menu" name="Ketersediaan Menu" parent="menu_tiket_produksi_root"
+              action="imah_ketersediaan_menu_action" sequence="20"/>
     <menuitem id="menu_tiket_konfigurasi" name="Konfigurasi" parent="menu_tiket_produksi_root"
               groups="group_produksi_manager" sequence="90"/>
     <menuitem id="menu_tujuan_produksi" name="Tujuan Produksi" parent="menu_tiket_konfigurasi"
