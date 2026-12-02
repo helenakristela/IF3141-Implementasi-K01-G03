@@ -42,7 +42,7 @@ class TestKeuangan(TransactionCase):
         assert hasil.get("successful"), hasil
 
     @classmethod
-    def _pesanan(cls, item, metode, refund_dari=None):
+    def _pesanan(cls, item, metode, refund_dari=None, sesi=None):
         lines, total, pajak_total = [], 0.0, 0.0
         for produk, qty in item:
             pajak = produk.taxes_id
@@ -67,7 +67,7 @@ class TestKeuangan(TransactionCase):
             pajak_total += hasil["total_included"] - hasil["total_excluded"]
         order = cls.env["pos.order"].create(
             {
-                "session_id": cls.session.id,
+                "session_id": (sesi or cls.session).id,
                 "amount_tax": pajak_total,
                 "amount_total": total,
                 "amount_paid": 0,
@@ -250,6 +250,20 @@ class TestKeuangan(TransactionCase):
         for user in (self.budi, self.wulan):
             self.assertTrue(user.has_group("base.group_allow_export"))
         self.assertFalse(self.rina.has_group("base.group_allow_export"))
+
+    def test_kanal_tunai_digabung_antar_cabang(self):
+        # Tamansari memiliki metode Tunai sendiri, tetapi laporan per kanal tetap satu baris Tunai.
+        tunai_ts = self.ts.payment_method_ids.filtered("is_cash_count")[:1]
+        self.assertNotEqual(tunai_ts, self.tunai)
+        self.assertEqual(tunai_ts.name, self.tunai.name)
+        sesi_ts = self.env["pos.session"].create({"config_id": self.ts.id, "user_id": self.env.uid})
+        self._pesanan([(self.americano, 1)], tunai_ts, sesi=sesi_ts)
+        per_kanal = {
+            g["imah_kanal"]: g["amount"]
+            for g in self.env["pos.payment"].with_user(self.budi).read_group([], ["amount"], ["imah_kanal"])
+        }
+        self.assertEqual(per_kanal[self.tunai.name], 118000 + 18000)
+        self.assertEqual(per_kanal[self.gofood.name], 84000)
 
     def test_nama_cabang_di_laporan(self):
         self.assertIn("not used", self.ts.display_name)

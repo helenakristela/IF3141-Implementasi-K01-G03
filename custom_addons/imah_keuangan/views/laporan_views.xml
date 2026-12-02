@@ -111,7 +111,7 @@
         <field name="model">pos.payment</field>
         <field name="arch" type="xml">
             <pivot string="Penjualan per Kanal" sample="1">
-                <field name="payment_method_id" type="row"/>
+                <field name="imah_kanal" type="row"/>
                 <field name="imah_config_id" type="col"/>
                 <field name="amount" type="measure"/>
             </pivot>
@@ -126,7 +126,7 @@
                 <field name="payment_date"/>
                 <field name="imah_config_id"/>
                 <field name="pos_order_id"/>
-                <field name="payment_method_id"/>
+                <field name="imah_kanal"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="amount" sum="Total"/>
             </tree>
@@ -145,7 +145,7 @@
                 <filter name="filter_date" string="Periode" date="payment_date"/>
                 <group expand="0" string="Group By">
                     <filter name="group_cabang" string="Cabang" context="{'group_by': 'imah_config_id'}"/>
-                    <filter name="group_kanal" string="Kanal" context="{'group_by': 'payment_method_id'}"/>
+                    <filter name="group_kanal" string="Kanal" context="{'group_by': 'imah_kanal'}"/>
                     <filter name="group_date" string="Tanggal" context="{'group_by': 'payment_date:day'}"/>
                 </group>
             </search>
