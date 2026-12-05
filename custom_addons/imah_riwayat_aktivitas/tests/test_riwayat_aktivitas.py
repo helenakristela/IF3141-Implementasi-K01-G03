@@ -123,6 +123,12 @@ class TestRiwayatAktivitas(TransactionCase):
                 (self.budi, "To Approve", "Purchase Order"),
             ],
         )
+        # Owner bukan administrator, tetapi kolom daftar riwayat tetap dapat dibaca.
+        kolom = status.with_user(self.budi).read(
+            ["imah_waktu", "imah_pengguna_id", "imah_model_name", "imah_record_name",
+             "imah_field_name", "imah_nilai_lama", "imah_nilai_baru"]
+        )
+        self.assertEqual(kolom[1]["imah_nilai_baru"], "Purchase Order")
 
     def test_kasir_tidak_dapat_melihat_riwayat(self):
         menu = self.env["ir.ui.menu"].with_user(self.rina)._visible_menu_ids()

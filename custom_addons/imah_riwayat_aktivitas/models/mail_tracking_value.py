@@ -34,8 +34,14 @@ class MailTrackingValue(models.Model):
     imah_record_name = fields.Char(
         string="Data", compute="_compute_imah_record_name", store=True
     )
-    imah_nilai_lama = fields.Char(string="Nilai Lama", compute="_compute_imah_nilai")
-    imah_nilai_baru = fields.Char(string="Nilai Baru", compute="_compute_imah_nilai")
+    # Jenis field dibaca dari ir.model.fields, jadi dihitung dengan sudo agar Owner
+    # yang bukan administrator tetap bisa membuka daftar riwayat.
+    imah_nilai_lama = fields.Char(
+        string="Nilai Lama", compute="_compute_imah_nilai", compute_sudo=True
+    )
+    imah_nilai_baru = fields.Char(
+        string="Nilai Baru", compute="_compute_imah_nilai", compute_sudo=True
+    )
 
     @api.depends("field_id")
     def _compute_imah_field(self):
