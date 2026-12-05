@@ -61,6 +61,25 @@ class TestKanalEksternal(TransactionCase):
         moves = order.picking_ids.move_ids.filtered(lambda m: m.product_id == kopi)
         self.assertEqual(sum(moves.mapped("quantity")), 18)
 
+    def test_kasir_mencatat_pesanan_kanal(self):
+        # Kasir tidak punya hak baca tiket produksi, tetapi tetap dapat mencatat
+        # pesanan GoFood dan tiketnya tetap dibuat.
+        rina = self.env.ref("imah_babaturan_data.user_rina")
+        rec = self.Penerimaan.with_user(rina).create(
+            {
+                "name": "TEST-POS-KASIR",
+                "channel": "gofood",
+                "external_id": "GF-TEST-KASIR",
+                "branch_code": "KB",
+                "product_code": "AMERICANO",
+                "quantity": 1,
+                "total": 18000,
+                "confirmed": True,
+            }
+        )
+        self.assertEqual(rec.processing_status, "done", rec.processing_message)
+        self.assertTrue(rec.sudo().pos_order_id.tiket_produksi_ids)
+
     def test_duplikat_ditolak(self):
         self._terima(external_id="GF-TEST-002", product_code="KOPI_SUSU", total=22000)
         dup = self._terima(

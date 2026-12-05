@@ -264,7 +264,9 @@ class ImahPenerimaanTransaksi(models.Model):
                 "Tiket produksi: %(tiket)s.",
                 order=order.name,
                 metode=metode.name,
-                tiket=", ".join(order.tiket_produksi_ids.mapped("name")) or "-",
+                # Kasir tidak punya hak baca tiket produksi, jadi nama tiket dibaca
+                # dengan sudo.
+                tiket=", ".join(order.sudo().tiket_produksi_ids.mapped("name")) or "-",
             ),
             order,
         )
