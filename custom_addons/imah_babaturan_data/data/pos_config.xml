@@ -18,6 +18,8 @@
         <field name="picking_type_id" model="stock.warehouse" eval="obj().browse(ref('warehouse_tamansari')).pos_type_id.id"/>
         <field name="limit_categories" eval="True"/>
         <field name="iface_available_categ_ids" eval="[(6, 0, [ref('pos_categ_kopi'), ref('pos_categ_non_kopi'), ref('pos_categ_makanan')])]"/>
+        <field name="advanced_employee_ids" eval="[(6, 0, [ref('employee_dimas')])]"/>
+        <field name="basic_employee_ids" eval="[(6, 0, [ref('employee_rina')])]"/>
     </record>
 
     <record id="floor_kebon_bibit" model="restaurant.floor">

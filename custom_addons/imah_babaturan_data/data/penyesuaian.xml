@@ -23,6 +23,13 @@
         <value eval="{'implied_ids': [(4, ref('uom.group_uom'))]}"/>
     </function>
 
+    <!-- Kewenangan kasir Tamansari sama dengan Kebon Bibit. Tanpa daftar ini Dimas hanya
+         berperan kasir biasa di Tamansari sehingga tidak dapat refund atau menutup sesi. -->
+    <function model="pos.config" name="write">
+        <value eval="[ref('pos_config_tamansari')]"/>
+        <value eval="{'advanced_employee_ids': [(6, 0, [ref('employee_dimas')])], 'basic_employee_ids': [(6, 0, [ref('employee_rina')])]}"/>
+    </function>
+
     <!-- Odoo 17 hanya mengizinkan Inventory Administrator menerapkan stock opname dan
          koreksi porsi (Apply). Operational Staff menjalankan keduanya pada F-08, F-09,
          dan skenario FR-18, sehingga Sari diberi hak tersebut. -->

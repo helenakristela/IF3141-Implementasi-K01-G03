@@ -44,14 +44,15 @@ class TestDataInduk(TransactionCase):
         self.assertEqual(kopi.with_context(warehouse=kb.id).qty_available, 1694)
 
     def test_kewenangan_kasir(self):
-        config = self.env.ref("imah_babaturan_data.pos_config_kebon_bibit")
-        self.assertIn(
-            self.env.ref("imah_babaturan_data.employee_dimas"),
-            config.advanced_employee_ids,
-        )
-        self.assertIn(
-            self.env.ref("imah_babaturan_data.employee_rina"), config.basic_employee_ids
-        )
+        for kode in ("kebon_bibit", "tamansari"):
+            config = self.env.ref("imah_babaturan_data.pos_config_%s" % kode)
+            self.assertIn(
+                self.env.ref("imah_babaturan_data.employee_dimas"),
+                config.advanced_employee_ids,
+            )
+            self.assertIn(
+                self.env.ref("imah_babaturan_data.employee_rina"), config.basic_employee_ids
+            )
         rina = self.env.ref("imah_babaturan_data.user_rina")
         self.assertTrue(rina.has_group("point_of_sale.group_pos_user"))
         self.assertFalse(rina.has_group("point_of_sale.group_pos_manager"))
