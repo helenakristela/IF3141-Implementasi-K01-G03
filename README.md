@@ -163,7 +163,7 @@ Skenario berikut dijalankan berurutan pada database hasil langkah 1 sampai 8.
 docker compose run --rm web odoo -d odoo_test --without-demo=all -i imah_babaturan_data,imah_kasir,imah_pemesanan_mandiri,imah_kanal_eksternal,imah_persediaan,imah_pengadaan,imah_keuangan,imah_riwayat_aktivitas,imah_tiket_produksi --test-enable --test-tags /imah_babaturan_data,/imah_kasir,/imah_pemesanan_mandiri,/imah_kanal_eksternal,/imah_persediaan,/imah_pengadaan,/imah_keuangan,/imah_riwayat_aktivitas,/imah_tiket_produksi --stop-after-init
 ```
 
-Hasil yang diharapkan: `0 failed, 0 error(s) of 47 tests`. Jalankan pada database baru tanpa data demo, karena beberapa test menghitung stok dan pendapatan dari data awal. Di Git Bash, awali perintah dengan `MSYS_NO_PATHCONV=1` agar `/imah_...` tidak diubah menjadi path Windows.
+Hasil yang diharapkan: `0 failed, 0 error(s) of 49 tests`. Jalankan pada database baru tanpa data demo, karena beberapa test menghitung stok dan pendapatan dari data awal. Di Git Bash, awali perintah dengan `MSYS_NO_PATHCONV=1` agar `/imah_...` tidak diubah menjadi path Windows.
 
 ## Perintah lain
 
