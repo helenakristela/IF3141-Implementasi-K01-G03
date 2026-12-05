@@ -1,5 +1,10 @@
+import base64
+
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+from odoo.tools import file_open
+
+from ..models.res_company import LOGO
 
 
 @tagged("post_install", "-at_install")
@@ -102,3 +107,8 @@ class TestDataInduk(TransactionCase):
             set(order.tiket_produksi_ids.tujuan_id.mapped("name")),
             {"Bar Kebon Bibit", "Dapur Kebon Bibit"},
         )
+
+    def test_logo_perusahaan(self):
+        with file_open(LOGO, "rb") as berkas:
+            isi = base64.b64encode(berkas.read())
+        self.assertEqual(self.env.ref("base.main_company").logo, isi)
