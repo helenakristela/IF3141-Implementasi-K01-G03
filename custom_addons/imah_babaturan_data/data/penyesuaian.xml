@@ -12,6 +12,10 @@
                   eval="[[('currency_id', '=', ref('base.USD')), ('company_id', 'in', [ref('base.main_company'), False])]]"/>
         <value eval="{'currency_id': ref('base.IDR'), 'name': 'Default'}"/>
     </function>
+    <!-- Semua transaksi memakai Rupiah. USD dinonaktifkan agar tidak bisa dipilih dan
+         contoh data pada daftar Purchase atau tagihan yang masih kosong tidak tampil dalam dolar.
+         Pada pemasangan baru, langkah ini dijalankan lagi setelah bagan akun dimuat. -->
+    <function model="res.company" name="_imah_hanya_rupiah"/>
 
     <!-- Mengaktifkan pengaturan Units of Measure agar kolom satuan (g, ml) tampil di form produk. -->
     <function model="res.groups" name="write">

@@ -112,3 +112,8 @@ class TestDataInduk(TransactionCase):
         with file_open(LOGO, "rb") as berkas:
             isi = base64.b64encode(berkas.read())
         self.assertEqual(self.env.ref("base.main_company").logo, isi)
+
+    def test_hanya_rupiah(self):
+        aktif = self.env["res.currency"].search([]).mapped("name")
+        self.assertEqual(aktif, ["IDR"])
+        self.assertEqual(self.env.ref("base.main_company").currency_id.name, "IDR")

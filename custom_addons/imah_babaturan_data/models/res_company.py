@@ -16,3 +16,15 @@ class ResCompany(models.Model):
         with file_open(LOGO, "rb") as berkas:
             logo = base64.b64encode(berkas.read())
         self.env.ref("base.main_company").logo = logo
+
+    @api.model
+    def _imah_hanya_rupiah(self):
+        """Nonaktifkan USD agar Purchase dan Invoicing hanya menampilkan Rupiah.
+        Saat modul baru dipasang, mata uang perusahaan masih USD sampai bagan akun
+        Indonesia dimuat, sehingga fungsi ini juga dipanggil setelah bagan akun selesai."""
+        usd = self.env.ref("base.USD", raise_if_not_found=False)
+        if not usd or not usd.active:
+            return
+        if self.env["res.company"].sudo().search_count([("currency_id", "=", usd.id)]):
+            return
+        usd.sudo().active = False
